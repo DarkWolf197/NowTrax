@@ -1,0 +1,23 @@
+{
+  "header": {
+    "id": "Steam", "name": "Steam", "category": "Apps and Launchers", "order": 10, "picture": true,
+    "type": { "it": "Attuale", "en": "Current", "fr": "Actuel", "de": "Aktuell", "es": "Actual", "pt": "Atual" }
+  },
+  "width": 460, "height": 156, "seconds": 6,
+  "position": { "corner": "BottomRight", "x": 12, "y": 0 },
+
+  "layers": [
+    { "type": "rect", "w": 460, "h": 156, "radius": 11, "fill": "#6A4474" },
+    { "type": "rect", "x": 2.5, "y": 2.5, "w": 455, "h": 151, "radius": 9, "fill": [[0, "#35213C"], [1, "#291A30"]] },
+    { "type": "cup", "x": 28, "y": 20, "w": 14, "fill": "#FFFFFF" },
+    { "type": "text", "text": "{banner.now}", "size": 16, "color": "#D9D3DC", "x": 52, "y": 33 },
+    { "type": "rect", "x": 24, "y": 58, "w": 72, "h": 72, "radius": 3, "fill": "#FFB02E", "shadow": { "blur": 22, "opacity": 0.8, "color": "#FFB02E" } },
+    { "type": "rect", "x": 24, "y": 58, "w": 72, "h": 72, "radius": 3, "fill": "picture" },
+    { "type": "text", "text": "{title}", "size": 25, "color": "#FFFFFF", "x": 124, "y": 84, "w": 318 },
+    { "type": "text", "text": "{artist}", "size": 17, "color": "#D9D3DC", "x": 124, "y": 109, "w": 318 },
+    { "type": "text", "text": "{album}", "size": 17, "color": "#A99BAE", "x": 124, "y": 132, "w": 318 }
+  ],
+
+  "in":  [ { "target": "all", "prop": "y", "from": "bottom ? high : -high", "to": 0, "ms": 420, "ease": "out" } ],
+  "out": [ { "target": "all", "prop": "y", "from": 0, "to": "bottom ? high : -high", "ms": 380, "ease": "in" } ]
+}

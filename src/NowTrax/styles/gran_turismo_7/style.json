@@ -1,0 +1,24 @@
+{
+  "header": { "id": "Gt7", "name": "Gran Turismo 7", "category": "Games", "order": 100, "picture": true },
+  "width": 760, "height": 104, "seconds": 6,
+  "position": { "corner": "TopCenter", "x": 0, "y": 24 },
+
+  // La barra di Music Rally, con l'avanzamento vero del brano: la parte accesa dell'onda è quella già suonata.
+  "layers": [
+    { "type": "rect", "w": 760, "h": 104, "radius": 6, "fill": "#C8501A34" },
+    { "type": "rect", "x": 12, "y": 12, "w": 80, "h": 80, "radius": 4, "fill": "picture" },
+    { "type": "text", "text": "{title} / {artist}", "weight": "SemiBold", "size": 21, "color": "#FFFFFF", "x": 112, "y": 33, "w": 634 },
+    { "type": "wave", "x": 112, "y": 48, "w": 632, "h": 42, "fill": "#80E0447C" },
+    { "id": "played", "type": "group", "clip": [112, 0, "632 * min(1, songTime / max(1, songLength)) * (songLength > 0)", 104], "layers": [
+      { "type": "wave", "x": 112, "y": 48, "w": 632, "h": 42, "fill": "#FF3D7F" }
+    ] },
+    { "type": "rect", "x": 112, "y": 92, "w": 632, "h": 2, "fill": "#E8C46A" }
+  ],
+
+  "in": [
+    { "target": "all", "prop": "opacity", "from": 0, "to": 1, "ms": 450 },
+    { "target": "played", "prop": "reveal", "if": "songLength > 0", "live": true, "ms": 20000,
+      "from": "112 + 632 * min(1, songTime / max(1, songLength))", "to": "112 + 632 * min(1, (songTime + 20) / max(1, songLength))" }
+  ],
+  "out": [ { "target": "all", "prop": "opacity", "from": 1, "to": 0, "ms": 350 } ]
+}

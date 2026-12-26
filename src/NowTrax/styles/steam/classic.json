@@ -1,0 +1,19 @@
+{
+  "header": {
+    "id": "SteamClassic", "name": "Steam", "category": "Apps and Launchers", "order": 11, "picture": true,
+    "type": { "it": "Classico", "en": "Classic", "fr": "Classique", "de": "Klassisch", "es": "Clásico", "pt": "Clássico" }
+  },
+  "width": 440, "height": 118, "seconds": 6,
+  "position": { "corner": "BottomRight", "x": 0, "y": 0 },
+
+  "layers": [
+    { "type": "rect", "w": 440, "h": 118, "fill": [[0, "#2B3E4E"], [1, "#1F2D39"]] },
+    { "type": "rect", "x": 14, "y": 14, "w": 90, "h": 90, "fill": "picture" },
+    { "type": "text", "text": "{title}", "size": 23, "color": "#FFFFFF", "x": 124, "y": 41, "w": 304 },
+    { "type": "text", "text": "{artist}", "size": 16, "color": "#D4DCE3", "x": 124, "y": 68, "w": 304 },
+    { "type": "text", "text": "{album}", "size": 16, "color": "#8FA3B2", "x": 124, "y": 91, "w": 304 }
+  ],
+
+  "in":  [ { "target": "all", "prop": "y", "from": "bottom ? high : -high", "to": 0, "ms": 420, "ease": "out" } ],
+  "out": [ { "target": "all", "prop": "y", "from": 0, "to": "bottom ? high : -high", "ms": 380, "ease": "in" } ]
+}

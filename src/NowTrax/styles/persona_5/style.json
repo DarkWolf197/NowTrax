@@ -1,0 +1,41 @@
+{
+  "header": { "id": "Persona", "name": "Persona 5", "category": "Games", "order": 230, "picture": true },
+  "width": 1310, "height": 480, "seconds": 6,
+  "position": { "corner": "BottomLeft", "x": 0, "y": 0 },
+
+  // Il dialogo tagliato a punte, col ritratto a sinistra. Le coordinate sono quelle di un fotogramma ingrandito: "scale" le riporta alla misura del gioco.
+  "layers": [
+    { "type": "group", "y": -15, "scale": 1.1429, "layers": [
+      { "id": "portrait", "type": "group", "layers": [
+        { "type": "path", "data": "M 10,70 L 318,16 L 352,280 L 420,433 L -10,433 Z", "fill": "#000000" },
+        { "type": "path", "data": "M 2,300 L 70,330 L 60,372 L 14,360 Z M 300,6 L 338,30 L 330,60 Z", "fill": "#FFFFFF" },
+        { "type": "path", "data": "M 34,84 L 300,38 L 332,282 L 392,433 L 8,433 Z", "fill": "picture" }
+      ] },
+      { "id": "bubble", "type": "group", "pivot": [340, 310], "layers": [
+        { "type": "path", "data": "M 340,310 L 395,352 L 412,342 L 460,402 L 480,374 L 1130,406 L 1106,238 L 470,270 L 440,290 L 436,334 L 396,294 L 388,322 Z", "stroke": "#000000", "strokeWidth": 24, "miter": 3 },
+        { "type": "path", "data": "M 340,310 L 395,352 L 412,342 L 460,402 L 480,374 L 1130,406 L 1106,238 L 470,270 L 440,290 L 436,334 L 396,294 L 388,322 Z", "fill": "#D8000000", "stroke": "#FFFFFF", "strokeWidth": 9, "miter": 4 },
+        { "type": "text", "text": "{title}", "font": "TPHeart.ttf", "weight": "Bold", "size": 32, "x": 494, "y": 318, "w": 590 },
+        { "type": "text", "text": "{album}", "font": "TPHeart.ttf", "weight": "Bold", "size": 32, "x": 494, "y": 352, "w": 590 }
+      ] },
+      // La targhetta si allunga col nome ("more"). Una lettera del nome è sempre in negativo.
+      { "id": "tag", "type": "group", "layers": [
+        { "id": "name", "type": "ransom", "text": "{artist}", "font": "TPHeart.ttf", "weight": "Bold", "size": 34, "color": "#000000", "back": "#FFFFFF", "x": 488, "y": 248, "w": 440, "rotate": -14 },
+        { "set": { "more": "max(0, (name.width - 84) * 0.97)" } },
+        { "type": "path", "z": -2, "data": "M 366,292 L 430,240 L 422,232 L {608 + more},{184 - more * 0.249} L {642 + more},{229 - more * 0.249} L 468,270 L 466,282 Z", "fill": "#000000", "stroke": "#000000", "strokeWidth": 18 },
+        { "type": "path", "z": -1, "data": "M 366,292 L 430,240 L 422,232 L {608 + more},{184 - more * 0.249} L {642 + more},{229 - more * 0.249} L 468,270 L 466,282 Z", "fill": "#FFFFFF" }
+      ] }
+    ] }
+  ],
+
+  "in": [
+    { "target": "portrait", "prop": "x", "from": -460, "to": 0, "ms": 240, "ease": "out" },
+    { "target": "bubble", "prop": "opacity", "from": 0, "to": 1, "delay": 120, "ms": 60 },
+    { "target": "bubble", "prop": "scale", "from": 0.6, "to": 1, "delay": 120, "ms": 200, "ease": "bounce" },
+    { "target": "tag", "prop": "opacity", "from": 0, "to": 1, "delay": 240, "ms": 60 }
+  ],
+  "out": [
+    { "target": "tag", "prop": "opacity", "from": 1, "to": 0, "ms": 80 },
+    { "target": "bubble", "prop": "opacity", "from": 1, "to": 0, "delay": 40, "ms": 100 },
+    { "target": "portrait", "prop": "x", "from": 0, "to": -460, "delay": 60, "ms": 200, "ease": "in" }
+  ]
+}

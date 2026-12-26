@@ -1,0 +1,40 @@
+{
+  "header": {
+    "id": "Popup", "category": "Default", "order": 90, "picture": true,
+    "name": { "it": "Popup semplice", "en": "Plain popup", "fr": "Popup simple", "de": "Einfaches Popup", "es": "Popup simple", "pt": "Popup simples" }
+  },
+  "width": 380, "height": 92, "seconds": 6,
+  "position": { "corner": "TopRight", "x": 16, "y": 16 },
+
+  // Copertina e testi in un riquadro scuro. La lineetta in basso si accorcia fino alla chiusura.
+  "layers": [
+    { "id": "card", "type": "group", "x": "right ? 40 : 0", "y": 4, "layers": [
+      { "type": "rect", "x": 0.5, "y": 0.5, "w": 339, "h": 83, "radius": 7.5, "fill": "#F5202226", "stroke": "#24FFFFFF", "strokeWidth": 1 },
+      { "id": "time", "type": "rect", "x": 9, "y": 81, "w": 322, "h": 2, "fill": "accent" },
+      { "type": "rect", "x": 12, "y": 12, "w": 60, "h": 60, "radius": 4, "fill": "picture" },
+      { "id": "words", "type": "group", "x": 84, "y": "hasArtist ? 0 : 8.65", "layers": [
+        { "type": "text", "text": "{title}", "weight": "SemiBold", "size": 14, "color": "#FFFFFF", "y": 30.5, "w": 242 },
+        { "type": "text", "if": "hasArtist", "text": "{artist}", "size": 13, "color": "#D0D4DB", "y": 48, "w": 242 },
+        { "type": "text", "if": "hasAlbum", "text": "{app} · {album}", "size": 11.5, "color": "#9AA0AA", "y": "hasArtist ? 65.7 : 48.4", "w": 242 },
+        { "type": "text", "if": "!hasAlbum", "text": "{app}", "size": 11.5, "color": "#9AA0AA", "y": "hasArtist ? 65.7 : 48.4", "w": 242 }
+      ] }
+    ] }
+  ],
+
+  "in": [
+    { "target": "card", "prop": "opacity", "from": 0, "to": 1, "ms": 200 },
+    { "target": "card", "prop": "x", "from": "right ? 36 : -36", "to": 0, "ms": 280, "ease": "out" },
+    { "target": "time", "prop": "scaleX", "from": 1, "to": 0, "ms": "seconds * 1000", "live": true }
+  ],
+  "out": [
+    { "target": "card", "prop": "opacity", "from": 1, "to": 0, "ms": 200 },
+    { "target": "card", "prop": "x", "from": 0, "to": "right ? 36 : -36", "ms": 220, "ease": "in" }
+  ],
+  "swap": {
+    "refresh": ["words"],
+    "in": [
+      { "target": "card", "prop": "opacity", "from": 0.4, "to": 1, "ms": 250 },
+      { "target": "time", "prop": "scaleX", "from": 1, "to": 0, "ms": "seconds * 1000" }
+    ]
+  }
+}

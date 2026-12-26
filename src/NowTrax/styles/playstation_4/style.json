@@ -1,0 +1,21 @@
+{
+  "header": { "id": "Ps4", "name": "PlayStation 4", "category": "Consoles", "order": 40, "picture": true },
+  "width": 537, "height": 74, "seconds": 5,
+  "position": { "corner": "TopLeft", "x": 0, "y": 71 },
+
+  "layers": [
+    { "type": "rect", "x": "right ? 0 : -4", "w": 541, "h": 74, "fill": "#6E7374" },
+    { "type": "rect", "x": "right ? 1.5 : 0", "y": 1.5, "w": 535.5, "h": 71, "fill": "#F00E1010" },
+    { "type": "rect", "x": 84, "y": 10, "w": 54, "h": 54, "fill": "#2A2C2C" },
+    { "type": "rect", "x": 85, "y": 11, "w": 52, "h": 52, "fill": "picture" },
+    { "type": "cup", "x": 159, "y": 11, "w": 23, "fill": "#C9804E" },
+    { "type": "text", "text": "{title}", "font": "TPStation.ttf", "size": 26, "color": "#EDEDED", "x": 192, "y": 32, "w": 330 },
+    { "type": "text", "text": "{artist}", "font": "TPStation.ttf", "size": 21.5, "color": "#A3A6A6", "x": 156, "y": 61, "w": 366 }
+  ],
+
+  "in": [
+    { "target": "all", "prop": "opacity", "from": 0, "to": 1, "ms": 200 },
+    { "target": "all", "prop": "x", "from": "right ? 70 : -70", "to": 0, "ms": 380, "ease": "out" }
+  ],
+  "out": [ { "target": "all", "prop": "opacity", "from": 1, "to": 0, "ms": 300 } ]
+}

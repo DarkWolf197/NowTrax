@@ -1,0 +1,32 @@
+{
+  "header": { "id": "Zelda", "name": "Zelda Ocarina of Time", "category": "Games", "order": 160, "picture": true },
+  "width": 944, "height": 270, "seconds": 6,
+  "position": { "corner": "BottomCenter", "x": 0, "y": 84 },
+
+  // Il messaggio quando si trova un oggetto. Un pixel del gioco (320x240) vale 3,75.
+  "layers": [
+    { "id": "box", "type": "group", "pivot": [472, 114], "layers": [
+      { "type": "rect", "x": 6, "y": 6, "w": 932, "h": 216, "radius": 28, "fill": "#B4101C4C", "blur": 14 }
+    ] },
+    { "id": "inside", "type": "group", "layers": [
+      { "type": "rect", "x": 70, "y": 52, "w": 118, "h": 118, "radius": 4, "fill": "picture" },
+      { "type": "text", "text": "{banner.listening}", "font": "TPOcarina.ttf", "size": 48, "color": "#F4F4F4", "x": 227, "y": 89, "w": 700, "shadow": { "depth": 3, "blur": 1 } },
+      { "type": "text", "text": "{title}", "font": "TPOcarina.ttf", "size": 48, "color": "#FF5040", "x": 227, "y": 135, "w": 700, "shadow": { "depth": 3, "blur": 1 } },
+      { "id": "by", "type": "text", "text": "{banner.by}", "font": "TPOcarina.ttf", "size": 48, "color": "#F4F4F4", "x": 227, "y": 181, "w": 100, "shadow": { "depth": 3, "blur": 1 } },
+      { "type": "text", "text": "{artist}", "font": "TPOcarina.ttf", "size": 48, "color": "#E8EC30", "x": "227 + by.width + 14", "y": 181, "w": "686 - by.width", "shadow": { "depth": 3, "blur": 1 } },
+      { "id": "mark", "type": "rect", "x": 452, "y": 216, "w": 40, "h": 40, "fill": "#0A5CE0" }
+    ] }
+  ],
+
+  // Prima si apre la finestra, poi il testo arriva tutto insieme.
+  "in": [
+    { "target": "box", "prop": "opacity", "from": 0, "to": 1, "ms": 100 },
+    { "target": "box", "prop": "scale", "from": 0.5, "to": 1, "ms": 200, "ease": "out" },
+    { "target": "inside", "prop": "opacity", "from": 0, "to": 1, "delay": 380, "ms": 30 },
+    { "target": "mark", "prop": "opacity", "from": 1, "to": 0.35, "ms": 500, "loop": "back" }
+  ],
+  "out": [
+    { "target": "inside", "prop": "opacity", "from": 1, "to": 0, "ms": 30 },
+    { "target": "box", "prop": "opacity", "from": 1, "to": 0, "delay": 40, "ms": 160 }
+  ]
+}

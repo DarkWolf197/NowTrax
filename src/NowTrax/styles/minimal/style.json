@@ -1,0 +1,31 @@
+{
+  "header": {
+    "id": "Minimal", "category": "Default", "order": 80, "picture": true, "color": true,
+    "name": { "it": "Minimale", "en": "Minimal", "de": "Minimalistisch", "es": "Minimalista", "pt": "Minimalista" }
+  },
+  "width": 560, "height": 84, "seconds": 6,
+  "position": { "corner": "TopLeft", "x": 40, "y": 40 },
+
+  // Solo testo, una linea e la copertina. A destra si specchia.
+  "layers": [
+    { "type": "group", "clip": ["right ? 0 : 12", 0, 548, 84], "layers": [
+      { "id": "words", "type": "group", "layers": [
+        { "type": "rect", "x": "right ? 474 : 22", "y": 8, "w": 66, "h": 66, "fill": "picture" },
+        { "type": "text", "if": "!right", "text": "{title}", "weight": "SemiBold", "size": 27, "color": "#FFFFFF", "x": 104, "y": 38, "w": 430, "shadow": { "depth": 1, "blur": 9, "opacity": 0.95 } },
+        { "type": "text", "if": "!right", "text": "{artist}", "size": 19, "color": "#E8E8E8", "x": 104, "y": 65, "w": 430, "shadow": { "depth": 1, "blur": 9, "opacity": 0.95 } },
+        { "type": "text", "if": "right", "text": "{title}", "weight": "SemiBold", "size": 27, "color": "#FFFFFF", "align": "right", "x": 458, "y": 38, "w": 430, "shadow": { "depth": 1, "blur": 9, "opacity": 0.95 } },
+        { "type": "text", "if": "right", "text": "{artist}", "size": 19, "color": "#E8E8E8", "align": "right", "x": 458, "y": 65, "w": 430, "shadow": { "depth": 1, "blur": 9, "opacity": 0.95 } }
+      ] }
+    ] },
+    { "id": "line", "type": "rect", "x": "right ? 551 : 5", "y": 8, "w": 4, "h": 66, "radius": 2, "fill": "accent", "pivot": [2, 33] }
+  ],
+
+  "in": [
+    { "target": "line", "prop": "scaleY", "from": 0, "to": 1, "ms": 260, "ease": "out" },
+    { "target": "words", "prop": "x", "from": "right ? 550 : -550", "to": 0, "delay": 180, "ms": 480, "ease": "out" }
+  ],
+  "out": [
+    { "target": "words", "prop": "x", "from": 0, "to": "right ? 550 : -550", "ms": 340, "ease": "in" },
+    { "target": "line", "prop": "scaleY", "from": 1, "to": 0, "delay": 300, "ms": 180, "ease": "in" }
+  ]
+}

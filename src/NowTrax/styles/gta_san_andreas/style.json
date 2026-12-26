@@ -1,0 +1,14 @@
+{
+  "header": { "id": "SanAndreas", "name": "GTA San Andreas", "category": "Games", "order": 140 },
+  "width": 1200, "height": 160, "seconds": 5,
+  "position": { "corner": "TopCenter", "x": 0, "y": 380 },
+
+  // La scritta di fine missione, a metà schermo come nel gioco.
+  "layers": [
+    { "type": "outlineText", "text": "{title}", "font": "TPMission.ttf", "size": 78, "color": "#C48B1F", "stroke": "#000000", "strokeWidth": 3.6, "align": "center", "x": 600, "y": 70, "w": 1150, "stretch": 1.15 },
+    { "type": "outlineText", "text": "{artist} +", "font": "TPMission.ttf", "size": 63, "color": "#F0F0F0", "stroke": "#000000", "strokeWidth": 3.4, "align": "center", "x": 600, "y": 141, "w": 1150, "stretch": 1.15 }
+  ],
+
+  "in":  [ { "target": "all", "prop": "opacity", "from": 0, "to": 1, "ms": 500 } ],
+  "out": [ { "target": "all", "prop": "opacity", "from": 1, "to": 0, "ms": 550 } ]
+}

@@ -1,0 +1,39 @@
+{
+  "header": { "id": "AnimalCrossing", "name": "Animal Crossing", "category": "Games", "order": 190 },
+  "width": 1060, "height": 358, "seconds": 6,
+  "position": { "corner": "BottomCenter", "x": 0, "y": 32 },
+  "typing": { "delay": 260 },
+
+  // Il fumetto degli abitanti. Le coordinate sono quelle di un fotogramma ingrandito: "scale" le riporta alla misura del gioco.
+  "layers": [
+    { "id": "whole", "type": "group", "pivot": [530, 179], "layers": [
+      { "type": "group", "x": 6, "y": 26, "scale": 1.3445, "layers": [
+        { "id": "bubble", "type": "group", "pivot": [388, 160], "layers": [
+          { "type": "path", "data": "M 60,38 C 150,22 330,22 430,23 C 560,24 690,28 735,40 C 782,52 784,110 770,135 C 762,152 748,150 748,163 C 752,185 762,200 745,218 C 720,238 650,236 560,238 C 420,242 250,240 130,237 C 60,234 28,228 22,205 C 18,185 38,180 30,160 C 22,145 2,125 2,100 C 2,65 20,45 60,38 Z", "fill": "#FFFEF2" }
+        ] },
+        // La targhetta si allunga col nome ("long"), e un nome lungo resta più dritto.
+        { "id": "tag", "type": "group", "pivot": [20, 30], "rotate": "-6 * min(1, 160 / long)", "layers": [
+          { "id": "name", "type": "text", "text": "{artist}", "font": "TPRound.ttf", "size": 27, "color": "#5A2408", "x": 46, "y": 36, "w": 330 },
+          { "set": { "long": "name.width + 60" } },
+          { "type": "path", "z": -1, "fill": "#EE8424",
+            "data": "M 32,3 C {long / 3 + 16},-1 {long * 2 / 3 + 16},-1 {long},3 C {long + 21},6 {long + 21},48 {long},51 C {long * 2 / 3 + 16},54 {long / 3 + 16},54 32,51 C 11,48 11,6 32,3 Z" }
+        ] },
+        { "type": "text", "text": "{title}", "typing": true, "font": "TPRound.ttf", "size": 36, "color": "#7D6D4C", "x": 55, "y": 93, "w": 670 },
+        { "type": "text", "if": "hasAlbum", "text": "{album}", "typing": true, "font": "TPRound.ttf", "size": 36, "color": "#0AB0B0", "x": 55, "y": 145, "w": 670 },
+        { "id": "mark", "type": "path", "data": "M 374,226 Q 388,222 402,226 Q 404,232 388,244 Q 372,232 374,226 Z", "fill": "#F5B81E" }
+      ] }
+    ] }
+  ],
+
+  "in": [
+    { "target": "bubble", "prop": "opacity", "from": 0, "to": 1, "ms": 60 },
+    { "target": "bubble", "prop": "scaleX", "from": 0.75, "to": 1, "ms": 230, "ease": "bounce" },
+    { "target": "bubble", "prop": "scaleY", "from": 0.35, "to": 1, "ms": 230, "ease": "bounce" },
+    { "target": ["tag", "mark"], "prop": "opacity", "from": 0, "to": 1, "delay": 130, "ms": 80 },
+    { "target": "mark", "prop": "y", "from": -3, "to": 3, "ms": 420, "ease": "sine", "loop": "back" }
+  ],
+  "out": [
+    { "target": "whole", "prop": "scale", "from": 1, "to": 0.7, "ms": 160, "ease": "in" },
+    { "target": "whole", "prop": "opacity", "from": 1, "to": 0, "delay": 40, "ms": 120 }
+  ]
+}

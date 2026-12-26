@@ -1,0 +1,33 @@
+{
+  "header": {
+    "id": "ForzaCover", "name": "Forza Horizon 6", "category": "Games", "order": 81, "picture": true,
+    "type": { "it": "Copertina", "en": "Cover", "fr": "Pochette", "de": "Cover", "es": "Portada", "pt": "Capa" }
+  },
+  "width": 460, "height": 162, "seconds": 4.2,
+  "position": { "corner": "TopLeft", "x": 42, "y": 405 },
+
+  // Il brano alla radio, sopra la mappa. Le fasce sono larghe quanto il testo ("band") e si allineano dal lato scelto.
+  "layers": [
+    { "id": "head", "type": "group", "x": "right ? wide - 80 : center ? (wide - 80) / 2 : 0", "y": 22, "layers": [
+      { "type": "rect", "y": -21.5, "w": 80, "h": 80, "fill": "picture" }
+    ] },
+    { "id": "words", "type": "group", "y": 22, "layers": [
+      { "type": "group", "x": "right ? wide - band : center ? (wide - band) / 2 : 0", "layers": [
+        { "id": "title", "type": "text", "text": "{title}", "font": "TPFest.ttf", "size": 23.4, "color": "#F3F020", "x": 10.4, "y": 93, "w": 436 },
+        { "set": { "band": "min(wide, title.width + 20.8)" } },
+        { "type": "rect", "z": -1, "y": 68.3, "w": "band", "h": 33, "fill": "#38000000" }
+      ] },
+      { "type": "group", "x": "right ? wide - band : center ? (wide - band) / 2 : 0", "layers": [
+        { "id": "artist", "type": "text", "text": "{artist}", "font": "TPFestAlt.ttf", "size": 23.4, "color": "#FFFFFF", "x": 10.4, "y": 129.4, "w": 436 },
+        { "set": { "band": "min(wide, artist.width + 20.8)" } },
+        { "type": "rect", "z": -1, "y": 105.2, "w": "band", "h": 33, "fill": "#38000000" }
+      ] }
+    ] }
+  ],
+
+  "in": [
+    { "target": "words", "prop": "opacity", "frames": [[0, 0], [60, 0.1], [330, 1]] },
+    { "target": "head", "prop": "opacity", "frames": [[0, 0], [60, 0.1], [500, 1]] }
+  ],
+  "out": [ { "target": "all", "prop": "opacity", "from": 1, "to": 0, "ms": 230 } ]
+}

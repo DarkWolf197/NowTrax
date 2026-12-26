@@ -1,0 +1,27 @@
+{
+  "header": {
+    "id": "GtaV", "name": "GTA V", "category": "Games", "order": 131, "picture": true,
+    "type": { "it": "Messaggio", "en": "Message", "fr": "Message", "de": "Nachricht", "es": "Mensaje", "pt": "Mensagem" }
+  },
+  "width": 225, "height": 118, "seconds": 11.5,
+  "position": { "corner": "BottomLeft", "x": 24, "y": 198 },
+
+  // Il messaggio sopra la mappa, largo quanto lei. Il testo va a capo e la finestra cresce verso l'alto: "end" è dove finisce.
+  "layers": [
+    { "type": "group", "y": "bottom ? high - end : 0", "layers": [
+      { "type": "text", "text": "{artist}", "size": 14.5, "color": "#FFFFFF", "x": 56, "y": 24, "w": 163 },
+      { "type": "text", "text": "{app}", "size": 13, "color": "#F0C850", "x": 56, "y": 43, "w": 163 },
+      { "id": "body", "type": "text", "text": "{title}", "size": 14, "color": "#FFFFFF", "x": 10, "y": 56, "w": 206, "lines": 2, "lineHeight": 18 },
+      { "set": { "end": "56 + body.height" } },
+      { "id": "more", "type": "text", "if": "hasAlbum", "text": "{album}", "size": 14, "color": "#5DB6E5", "x": 10, "y": "end", "w": 206, "lines": 1, "lineHeight": 18 },
+      { "if": "hasAlbum", "set": { "end": "end + more.height" } },
+      { "set": { "end": "end + 7" } },
+      { "type": "rect", "z": -1, "w": 225, "h": "end", "fill": { "direction": "right", "stops": [[0, "#D0000000"], [1, "#90000000"]] } },
+      { "type": "rect", "x": 7, "y": 7, "w": 42, "h": 42, "fill": "picture" }
+    ] }
+  ],
+
+  // Nel gioco compare e sparisce di colpo.
+  "in":  [],
+  "out": [ { "target": "all", "prop": "opacity", "from": 0, "to": 0, "ms": 20 } ]
+}

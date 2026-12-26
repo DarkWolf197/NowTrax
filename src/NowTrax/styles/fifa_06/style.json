@@ -1,0 +1,40 @@
+{
+  "header": { "id": "Fifa06", "name": "FIFA 06", "category": "Games", "order": 50, "picture": true },
+  "width": 560, "height": 130, "seconds": 6,
+  "position": { "corner": "BottomLeft", "x": 80, "y": 60 },
+
+  // Da uno screenshot del menu: targa grigia, fascia oliva e linguetta TRAX. Il punto 0,0 è il centro del cerchio.
+  "layers": [
+    { "id": "plate", "type": "group", "x": 66, "y": 65, "layers": [
+      { "id": "tab", "type": "group", "layers": [
+        { "type": "path", "data": "M 440,-36 H 472 Q 481,-36 481,-27 V 28 Q 481,37 472,37 H 440 Z", "fill": "#141414" },
+        { "type": "stretchText", "text": "TRAX", "font": "Arial", "weight": "Bold", "x": 460, "y": 1, "w": 56, "h": 18, "rotate": -90, "fill": "#FFFFFF" }
+      ] },
+      { "type": "path", "data": "M 0,-52 H 442 V 54 H 0 A 53,53 0 0 1 0,-52 Z", "fill": "#282828" },
+      { "type": "path", "data": "M 0,-62 A 62,62 0 0 0 0,62 Z", "fill": "#1C1C1C" },
+      { "type": "path", "data": "M 0,-58 A 58,58 0 0 0 0,58 Z", "fill": "#BDB97A" },
+      { "type": "rect", "y": -46, "w": 437, "h": 94, "fill": [[0, "#A4A4A4"], [1, "#959595"]] },
+      { "type": "circle", "x": 2, "y": 3, "r": 47, "fill": "#50000000" },
+      { "type": "circle", "r": 44.5, "fill": [[0, "#F2F2F2"], [0.5, "#A9A9A9"], [1, "#DADADA"]] },
+      { "type": "circle", "r": 38.5, "fill": [[0, "#5D5D5D"], [1, "#262626"]] },
+      { "type": "badge", "r": 37, "fill": [[0, "#FFFFFF"], [1, "#C4C4C4"]] },
+      { "id": "lines", "type": "group", "layers": [
+        { "type": "text", "text": "{artist}", "weight": "SemiBold", "size": 22, "color": "#383838", "x": 62, "y": -15, "w": 362 },
+        { "type": "text", "text": "{title}", "weight": "SemiBold", "size": 22, "color": "#383838", "x": 62, "y": 9.5, "w": 362 },
+        { "type": "text", "text": "{album}", "weight": "SemiBold", "size": 22, "color": "#383838", "x": 62, "y": 34, "w": 362 }
+      ] }
+    ] }
+  ],
+
+  "in": [
+    { "target": "plate", "prop": "opacity", "from": 0, "to": 1, "ms": 160 },
+    { "target": "plate", "prop": "x", "from": "right ? 300 : -300", "to": 0, "ms": 380, "ease": "out" },
+    { "target": "tab", "prop": "x", "from": -46, "to": 0, "delay": 330, "ms": 220, "ease": "out" },
+    { "target": "lines", "prop": "opacity", "from": 0, "to": 1, "delay": 280, "ms": 200 }
+  ],
+  "out": [
+    { "target": "tab", "prop": "x", "from": 0, "to": -46, "ms": 140, "ease": "in" },
+    { "target": "plate", "prop": "x", "from": 0, "to": "right ? 300 : -300", "delay": 110, "ms": 280, "ease": "in" },
+    { "target": "plate", "prop": "opacity", "from": 1, "to": 0, "delay": 230, "ms": 160 }
+  ]
+}

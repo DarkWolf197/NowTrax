@@ -1,0 +1,50 @@
+{
+  "header": {
+    "id": "Vinyl", "category": "Default", "order": 20, "picture": true, "color": true,
+    "name": { "it": "Vinile", "en": "Vinyl", "fr": "Vinyle", "de": "Schallplatte", "es": "Vinilo", "pt": "Vinil" }
+  },
+  "width": 620, "height": 156, "seconds": 6,
+  "position": { "corner": "TopLeft", "x": 40, "y": 40 },
+
+  // Il disco esce dalla copertina e gira.
+  "layers": [
+    { "id": "lines", "type": "group", "layers": [
+      { "type": "path", "data": "M 140,30 H 606 Q 614,30 614,38 V 118 Q 614,126 606,126 H 140 Z", "fill": "#EE16130F" },
+      { "type": "text", "text": "{title}", "font": "TraxPopCondensed.ttf", "size": 32, "color": "#F6EFE2", "x": 236, "y": 72, "w": 360 },
+      { "type": "text", "text": "{artist}", "font": "TraxPopCondensed.ttf", "size": 23, "color": "#C7BBA6", "x": 236, "y": 102, "w": 360 }
+    ] },
+    { "id": "record", "type": "group", "layers": [
+      { "id": "disc", "type": "group", "x": 80, "y": 78, "layers": [
+        { "type": "circle", "r": 68, "fill": "#0B0B0C" },
+        { "type": "circle", "repeat": 8, "r": "64 - i * 4.5", "stroke": "#262628", "strokeWidth": 1 },
+        // Due riflessi opposti: fanno vedere che gira.
+        { "type": "path", "data": "M 0,0 L 60,-30 A 67,67 0 0 1 66,-10 Z M 0,0 L -60,30 A 67,67 0 0 1 -66,10 Z", "fill": "#24FFFFFF" },
+        { "type": "circle", "r": 24, "fill": "accent" },
+        { "type": "rect", "x": -14, "y": -13, "w": 28, "h": 2, "fill": "#60000000" },
+        { "type": "rect", "x": -9, "y": 11, "w": 18, "h": 2, "fill": "#60000000" },
+        { "type": "circle", "r": 3, "fill": "#0B0B0C" }
+      ] }
+    ] },
+    { "id": "sleeve", "type": "group", "layers": [
+      { "type": "rect", "x": 6, "y": 8, "w": 144, "h": 144, "radius": 2, "fill": "#60000000" },
+      { "type": "rect", "x": 4, "y": 6, "w": 144, "h": 144, "radius": 2, "fill": "picture" },
+      { "type": "rect", "x": 144, "y": 6, "w": 4, "h": 144, "fill": "#30000000" }
+    ] }
+  ],
+
+  "in": [
+    { "target": "disc", "prop": "rotate", "from": 0, "to": 360, "ms": 1800, "loop": true },
+    { "target": "sleeve", "prop": "opacity", "from": 0, "to": 1, "ms": 150 },
+    { "target": "sleeve", "prop": "x", "from": -160, "to": 0, "ms": 350, "ease": "out" },
+    { "target": "record", "prop": "opacity", "from": 0, "to": 1, "delay": 330, "ms": 1 },
+    { "target": "record", "prop": "x", "from": 0, "to": 72, "delay": 350, "ms": 450, "ease": "out" },
+    { "target": "lines", "prop": "opacity", "from": 0, "to": 1, "delay": 520, "ms": 250 }
+  ],
+  "out": [
+    { "target": "lines", "prop": "opacity", "from": 1, "to": 0, "ms": 150 },
+    { "target": "record", "prop": "x", "from": 72, "to": 0, "delay": 80, "ms": 260, "ease": "in" },
+    { "target": "sleeve", "prop": "x", "from": 0, "to": -160, "delay": 340, "ms": 240, "ease": "in" },
+    { "target": "record", "prop": "opacity", "from": 1, "to": 0, "delay": 340, "ms": 1 },
+    { "target": "sleeve", "prop": "opacity", "from": 1, "to": 0, "delay": 440, "ms": 140 }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "header": { "id": "EldenRing", "name": "Elden Ring", "category": "Games", "order": 200 },
+  "width": 1600, "height": 200, "seconds": 2.35,
+  "position": { "corner": "TopCenter", "x": 0, "y": 357 },
+
+  // La scritta di quando cade un nemico, sulla fascia nera larga quanto lo schermo.
+  // La copia trasparente dietro la scritta ("ghost") si allarga per tutto il tempo.
+  "layers": [
+    { "type": "rect", "y": 12, "w": 1600, "h": 176,
+      "fill": { "direction": "right", "stops": [[0, "#00000000"], [0.05, "#B8000000"], [0.95, "#B8000000"], [1, "#00000000"]] },
+      "mask": [[0, "#00FFFFFF"], [0.3, "#FFFFFFFF"], [0.7, "#FFFFFFFF"], [1, "#00FFFFFF"]] },
+    { "id": "ghost", "type": "text", "text": "{title|upper}", "font": "TPGold.ttf", "size": 74, "color": "#40E0B040", "align": "center", "x": 800, "y": 124, "w": 1180, "fit": 0.42, "scale": [1.08, 1], "pivot": "center" },
+    { "type": "text", "text": "{title|upper}", "font": "TPGold.ttf", "size": 74, "color": [[0, "#C9992E"], [0.45, "#E9C25A"], [1, "#C8962A"]], "align": "center", "x": 800, "y": 124, "w": 1180, "fit": 0.42 },
+    { "type": "text", "text": "{artist}", "font": "TPGold.ttf", "size": 26, "color": "#CDB26A", "align": "center", "x": 800, "y": 160, "w": 1000 }
+  ],
+
+  "in": [
+    { "target": "all", "prop": "opacity", "from": 0, "to": 1, "ms": 300 },
+    { "target": "ghost", "prop": "scaleX", "live": true, "frames": [[0, 1.05], [2700, 1.11], [8100, 1.23]] }
+  ],
+  "out": [ { "target": "all", "prop": "opacity", "from": 1, "to": 0, "ms": 380 } ]
+}

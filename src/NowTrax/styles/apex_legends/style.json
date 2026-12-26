@@ -1,0 +1,56 @@
+{
+  "header": { "id": "Apex", "name": "Apex Legends", "category": "Games", "order": 270, "picture": true },
+  "width": 1060, "height": 208, "seconds": 3.6,
+  "position": { "corner": "TopCenter", "x": 0, "y": 99 },
+
+  // L'annuncio del nuovo Kill Leader. I fregi ("lights", in fondo) arrivano dorati e accesi, poi si raffreddano in bianco.
+  "layers": [
+    { "id": "plate", "type": "group", "y": 95, "clip": [0, -110, 1060, 330], "layers": [
+      { "type": "path", "data": "M 126,0 H 934 L 940,14 L 901,57 H 159 L 120,14 Z", "fill": { "direction": "right", "stops": [[0, "#90141414"], [0.2, "#B80C0C0C"], [0.8, "#B80C0C0C"], [1, "#90141414"]] } },
+      { "type": "rect", "x": 230, "y": 75, "w": 600, "h": 28, "fill": { "direction": "right", "stops": [[0, "#000C0C0C"], [0.25, "#800C0C0C"], [0.75, "#800C0C0C"], [1, "#000C0C0C"]] } }
+    ] },
+    { "id": "hot", "type": "part", "part": "lights", "y": 95, "clip": [0, -110, 1060, 330], "with": { "light": "FFF0A0", "main": "FFC93C", "deep": "FF9A1E", "thin": "FFB765" }, "shadow": { "blur": 16, "opacity": 0.95, "color": "#FF7A18" } },
+    { "id": "cold", "type": "part", "part": "lights", "y": 95, "clip": [0, -110, 1060, 330], "with": { "light": "F2F2F2", "main": "DCDCDC", "deep": "BEBEBE", "thin": "D8D8D8" } },
+    { "id": "face", "type": "group", "x": 530, "y": 74, "layers": [
+      { "type": "circle", "r": 36, "fill": "#E4E4E4" },
+      { "type": "circle", "r": 33, "fill": "picture" }
+    ] },
+    { "id": "names", "type": "group", "layers": [
+      { "type": "text", "text": "{title|upper}", "font": "TPArena.ttf", "size": 30, "color": "#FFFFFF", "align": "center", "x": 530, "y": 136, "w": 700 },
+      { "type": "text", "text": "{artist|upper}", "font": "TPArena.ttf", "size": 21, "color": "#E8E8E8", "align": "center", "x": 530, "y": 192, "w": 480 }
+    ] }
+  ],
+
+  "parts": {
+    "lights": [
+      { "type": "group", "x": 530, "mirror": true, "layers": [
+        { "type": "rect", "y": -1, "w": 404, "h": 2.5, "fill": "#{thin}" },
+        { "type": "rect", "y": 55.5, "w": 372, "h": 2.5, "fill": "#{thin}" },
+        { "type": "path", "data": "M 74,-19 H 212 L 219,-11 H 66 Z", "fill": [[0, "#{light}"], [0.5, "#{main}"], [1, "#{deep}"]] },
+        { "type": "rect", "y": 69, "w": 317, "h": 4.5, "fill": { "direction": "right", "stops": [[0, "#{main}"], [0.6, "#{main}"], [1, "#00{deep}"]] } },
+        { "type": "path", "data": "M 404,-1 H 423 L 431,13 L 390,58 H 371 L 411,14 Z", "fill": [[0, "#{light}"], [0.5, "#{main}"], [1, "#{deep}"]] },
+        { "id": "wing", "type": "group", "opacity": 0.8, "layers": [
+          { "type": "path", "data": "M 446,7 H 477 L 402,84 H 373 Z", "fill": [[0, "#{light}"], [0.5, "#{main}"], [1, "#{deep}"]] },
+          { "type": "path", "data": "M 496,-3 H 515 L 455,60 L 446,51 Z", "fill": [[0, "#{light}"], [0.5, "#{main}"], [1, "#{deep}"]] },
+          { "type": "path", "data": "M 514,16 L 519,20 L 470,70 L 465,65 Z", "fill": [[0, "#{light}"], [0.5, "#{main}"], [1, "#{deep}"]] }
+        ] }
+      ] },
+      { "type": "group", "x": 530, "y": -21, "layers": [
+        { "type": "path", "each": { "arc": [58, 48] }, "stroke": "#{thin}", "strokeWidth": 2,
+          "data": "M {-arc * 0.8},{-arc * 0.6} A {arc},{arc} 0 0 0 {-arc * 0.8},{arc * 0.35} M {arc * 0.8},{-arc * 0.6} A {arc},{arc} 0 0 1 {arc * 0.8},{arc * 0.35} M {-arc * 0.4},{-arc * 0.917} A {arc},{arc} 0 0 1 {arc * 0.5},{-arc * 0.866}" },
+        { "type": "path", "data": "M -65,-63 L -36,-35 M 65,-63 L 36,-35", "stroke": "#{thin}", "strokeWidth": 3.5 }
+      ] }
+    ]
+  },
+
+  // La targa si apre dal centro.
+  "in": [
+    { "target": "face", "prop": "scale", "from": 0, "to": 1, "ms": 450, "ease": "out" },
+    { "target": ["plate", "hot", "cold"], "prop": "revealCenter", "frames": [[0, 0], [400, 0], [760, 0.6], [980, 1]] },
+    { "target": "names", "prop": "opacity", "from": 0, "to": 1, "delay": 800, "ms": 200 },
+    { "target": "cold", "prop": "opacity", "from": 0, "to": 1, "delay": 1450, "ms": 500 },
+    { "target": "hot", "prop": "opacity", "from": 1, "to": 0, "delay": 1450, "ms": 600 },
+    { "target": "wing", "prop": "x", "from": -70, "to": 0, "delay": 760, "ms": 420, "ease": "out" }
+  ],
+  "out": [ { "target": "all", "prop": "opacity", "from": 1, "to": 0, "ms": 270 } ]
+}

@@ -1,0 +1,272 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:NowTrax">
+  <!-- Come sono fatti i comandi della finestra. Colori, misure e caratteri vengono da Theme.xaml.
+       Ogni comando ha gli stessi stati: mouse sopra (sfuma in Quick), premuto, scelto, disattivato e, solo usando la tastiera, il contorno FocusRing. -->
+
+  <Style x:Key="FocusRing"><Setter Property="Control.Template"><Setter.Value><ControlTemplate>
+    <Rectangle Margin="-3" Stroke="{StaticResource Focus}" StrokeThickness="2" RadiusX="3" RadiusY="3" SnapsToDevicePixels="True"/></ControlTemplate></Setter.Value></Setter></Style>
+
+  <!-- Scritte -->
+  <Style x:Key="Name" TargetType="TextBlock"><Setter Property="FontSize" Value="{StaticResource SizeName}"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style x:Key="Title" TargetType="TextBlock"><Setter Property="FontSize" Value="{StaticResource SizeTitle}"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="VerticalAlignment" Value="Top"/></Style>
+  <Style x:Key="Label" TargetType="TextBlock"><Setter Property="Margin" Value="{StaticResource LabelGap}"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style x:Key="Small" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="FontSize" Value="{StaticResource SizeSmall}"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style x:Key="Hint" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="LineHeight" Value="20"/></Style>
+
+  <!-- Le schede in alto -->
+  <Style x:Key="Tab" TargetType="RadioButton">
+    <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+    <Setter Property="FontSize" Value="{StaticResource SizeTitle}"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Margin" Value="0,0,22,0"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Grid Background="Transparent" Height="50"><ContentPresenter VerticalAlignment="Center" Margin="4,0"/>
+          <Border x:Name="Over" Height="3" VerticalAlignment="Bottom" Background="{StaticResource Edge}" Opacity="0"/>
+          <Border x:Name="On" Height="3" VerticalAlignment="Bottom" Background="{StaticResource Accent}" Visibility="Collapsed"/></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
+          <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Text}"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="On" Property="Visibility" Value="Visible"/><Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <!-- Una scheda della galleria: il contenuto lo mette il codice -->
+  <Style x:Key="Tile" TargetType="RadioButton">
+    <Setter Property="Foreground" Value="{StaticResource Text}"/>
+    <Setter Property="Margin" Value="{StaticResource TileGap}"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Grid Background="Transparent"><Border x:Name="Over" Background="{StaticResource Hover}" CornerRadius="{StaticResource Round}" Opacity="0"/>
+          <Border x:Name="Down" CornerRadius="{StaticResource Round}" BorderThickness="2" BorderBrush="Transparent"/>
+          <ContentPresenter Margin="{StaticResource TilePad}"/></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Down" Property="Background" Value="{StaticResource Bar}"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="Down" Property="Background" Value="{StaticResource Well}"/><Setter TargetName="Down" Property="BorderBrush" Value="{StaticResource Accent}"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <!-- I tipi di uno stile, uno accanto all'altro -->
+  <Style x:Key="Segment.Pick" TargetType="RadioButton">
+    <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Grid Background="Transparent" Height="34"><Border x:Name="Over" Background="{StaticResource HoverRaised}" CornerRadius="{StaticResource Round}" Opacity="0"/>
+          <Border x:Name="On" CornerRadius="{StaticResource Round}"/><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6,0"/></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
+          <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Text}"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="On" Property="Background" Value="{StaticResource Bar}"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="On" Property="Background" Value="{StaticResource Segment}"/><Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <!-- Un punto dello schermo; HorizontalContentAlignment e VerticalContentAlignment dicono dove -->
+  <Style x:Key="Spot.Pick" TargetType="RadioButton">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Border Background="Transparent" Padding="7"><Grid Width="44" Height="12" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+          <Border x:Name="Dot" Background="{StaticResource Spot}" CornerRadius="{StaticResource Round}"/><Border x:Name="Over" Background="{StaticResource Edge}" CornerRadius="{StaticResource Round}" Opacity="0"/>
+          <Border x:Name="On" Background="{StaticResource Accent}" CornerRadius="{StaticResource Round}" Visibility="Collapsed"/></Grid></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="On" Property="Visibility" Value="Visible"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="On" Property="Visibility" Value="Visible"/></Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <!-- Un'immagine e un colore da scegliere -->
+  <Style x:Key="Picture" TargetType="RadioButton">
+    <Setter Property="Margin" Value="6,0,0,0"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Grid Background="Transparent"><Border x:Name="Over" BorderThickness="2" BorderBrush="{StaticResource Edge}" CornerRadius="2" Opacity="0"/>
+          <Border x:Name="On" BorderThickness="2" BorderBrush="Transparent" CornerRadius="2" Padding="3"><ContentPresenter/></Border></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="On" Property="Opacity" Value="0.7"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="On" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Swatch" TargetType="RadioButton">
+    <Setter Property="Margin" Value="4,0,0,0"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Grid Background="Transparent"><Border x:Name="Over" BorderThickness="2" BorderBrush="{StaticResource Edge}" CornerRadius="16" Opacity="0"/>
+          <Border x:Name="On" BorderThickness="2" BorderBrush="Transparent" CornerRadius="16" Padding="3"><Border Width="22" Height="22" CornerRadius="11" Background="{TemplateBinding Background}"/></Border></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="On" Property="Opacity" Value="0.7"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="On" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <!-- Una riga con l'interruttore a destra -->
+  <Style TargetType="CheckBox">
+    <Setter Property="Foreground" Value="{StaticResource Text}"/>
+    <Setter Property="MinHeight" Value="{StaticResource SettingRow}"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+        <DockPanel Background="Transparent"><Border x:Name="Track" Width="40" Height="20" CornerRadius="10" BorderThickness="1" BorderBrush="{StaticResource Edge}" DockPanel.Dock="Right" VerticalAlignment="Center">
+            <Ellipse x:Name="Knob" Width="12" Height="12" Fill="{StaticResource Muted}" HorizontalAlignment="Left" Margin="3,0"/></Border>
+          <ContentPresenter VerticalAlignment="Center" Margin="0,6,16,6"/></DockPanel>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Track" Property="BorderBrush" Value="{StaticResource Text}"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Knob" Property="Width" Value="15"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="{StaticResource Accent}"/><Setter TargetName="Track" Property="BorderBrush" Value="{StaticResource Accent}"/><Setter TargetName="Knob" Property="Fill" Value="{StaticResource OnAccent}"/><Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/></Trigger>
+          <MultiTrigger><MultiTrigger.Conditions><Condition Property="IsChecked" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions><Setter TargetName="Track" Property="Background" Value="{StaticResource AccentHover}"/><Setter TargetName="Track" Property="BorderBrush" Value="{StaticResource AccentHover}"/></MultiTrigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Track" Property="Opacity" Value="0.4"/></Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <!-- Il pulsante principale, uno solo per finestra -->
+  <Style x:Key="Primary" TargetType="Button">
+    <Setter Property="Foreground" Value="{StaticResource OnAccent}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Height" Value="{StaticResource ControlHeight}"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Grid><Border x:Name="Back" Background="{StaticResource Accent}" CornerRadius="{StaticResource Round}"/><Border x:Name="Over" Background="{StaticResource AccentHover}" CornerRadius="{StaticResource Round}" Opacity="0"/>
+          <Border x:Name="Down" Background="{StaticResource AccentPress}" CornerRadius="{StaticResource Round}" Visibility="Collapsed"/><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,0"/></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Down" Property="Visibility" Value="Visible"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Back" Property="Background" Value="{StaticResource Segment}"/><Setter Property="Foreground" Value="{StaticResource Muted}"/></Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <!-- Un'azione minore, scritta in arancione; IsChecked serve solo a chi apre e chiude una spiegazione -->
+  <Style x:Key="Link" TargetType="Button">
+    <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="Margin" Value="-6,0"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Grid Background="Transparent"><Border x:Name="Over" Background="{StaticResource HoverRaised}" CornerRadius="{StaticResource Round}" Opacity="0"/>
+          <Border x:Name="Down" CornerRadius="{StaticResource Round}"/><ContentPresenter Margin="6,4"/></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Down" Property="Background" Value="{StaticResource Segment}"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="Opacity" Value="0.55"/></Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Link.Toggle" TargetType="ToggleButton">
+    <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="Margin" Value="-6,0"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToggleButton">
+        <Grid Background="Transparent"><Border x:Name="Over" Background="{StaticResource HoverRaised}" CornerRadius="{StaticResource Round}" Opacity="0"/>
+          <Border x:Name="Down" CornerRadius="{StaticResource Round}"/><ContentPresenter Margin="6,4"/></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Down" Property="Background" Value="{StaticResource Segment}"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="Opacity" Value="0.55"/></Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <!-- Un segno in un quadrato: Content è il disegno -->
+  <Style x:Key="Icon" TargetType="Button">
+    <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Grid Background="Transparent"><Border x:Name="Over" Background="{StaticResource HoverRaised}" CornerRadius="{StaticResource Round}" Opacity="0"/><Border x:Name="Down" CornerRadius="{StaticResource Round}"/>
+          <Path Data="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Center" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
+          <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Text}"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Down" Property="Background" Value="{StaticResource Segment}"/></Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <!-- Il cursore: si riempie dal centro (CenterSlider.cs), il pomello è largo 18 -->
+  <Style x:Key="Rail.Part" TargetType="RepeatButton"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter></Style>
+  <Style TargetType="local:CenterSlider">
+    <Setter Property="Height" Value="24"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="IsSnapToTickEnabled" Value="True"/>
+    <Setter Property="IsMoveToPointEnabled" Value="True"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="local:CenterSlider">
+        <Grid Background="Transparent"><Border Height="4" CornerRadius="2" Background="{StaticResource Rail}"/><Border Width="1" Height="10" Background="{StaticResource Edge}"/>
+          <Border x:Name="Fill" Height="4" Background="{StaticResource Accent}" HorizontalAlignment="Left"/>
+          <Track x:Name="PART_Track">
+            <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge" Style="{StaticResource Rail.Part}"/></Track.DecreaseRepeatButton>
+            <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Style="{StaticResource Rail.Part}"/></Track.IncreaseRepeatButton>
+            <Track.Thumb><Thumb Width="18"><Thumb.Template><ControlTemplate TargetType="Thumb"><Grid Width="20" Height="20" Margin="-1">
+              <Ellipse x:Name="Edge" Fill="{StaticResource Panel}" Stroke="{StaticResource Edge}"/><Ellipse x:Name="Knob" Margin="4" Fill="{StaticResource Accent}"/></Grid>
+              <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Edge" Property="Stroke" Value="{StaticResource Text}"/><Setter TargetName="Knob" Property="Margin" Value="3"/></Trigger>
+                <Trigger Property="IsDragging" Value="True"><Setter TargetName="Edge" Property="Stroke" Value="{StaticResource Text}"/><Setter TargetName="Knob" Property="Fill" Value="{StaticResource AccentPress}"/></Trigger></ControlTemplate.Triggers>
+            </ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <!-- Menu a tendina -->
+  <Style TargetType="ComboBoxItem">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+        <Border x:Name="Back" Background="Transparent" Padding="0,8,12,8"><DockPanel><Border x:Name="On" Width="3" Margin="0,-3,9,-3"/><ContentPresenter/></DockPanel></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Back" Property="Background" Value="{StaticResource HoverRaised}"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter TargetName="On" Property="Background" Value="{StaticResource Accent}"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBox">
+    <Setter Property="Foreground" Value="{StaticResource Text}"/>
+    <Setter Property="Height" Value="{StaticResource ControlHeight}"/>
+    <Setter Property="MaxDropDownHeight" Value="340"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+        <Grid><ToggleButton x:Name="Open" Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+            <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Grid><Border x:Name="Back" Background="{StaticResource Field}" CornerRadius="{StaticResource Round}"/><Border x:Name="Over" BorderBrush="{StaticResource Edge}" BorderThickness="1" CornerRadius="{StaticResource Round}" Opacity="0"/>
+              <Path Data="M 0,0 L 5,5 L 10,0" Stroke="{StaticResource Muted}" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/></Grid>
+              <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True">
+            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="1" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Over" Storyboard.TargetProperty="Opacity" To="0" Duration="{StaticResource Quick}"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="Back" Property="Background" Value="{StaticResource Well}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></ToggleButton.Template></ToggleButton>
+          <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" IsHitTestVisible="False" Margin="12,0,30,0" VerticalAlignment="Center"/>
+          <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Placement="Bottom" VerticalOffset="2">
+            <Border Background="{StaticResource Field}" BorderBrush="{StaticResource Rail}" BorderThickness="1" CornerRadius="{StaticResource Round}" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}" TextElement.Foreground="{StaticResource Text}">
+              <ScrollViewer><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer></Border></Popup></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ToolTip"><Setter Property="FontFamily" Value="{x:Static local:Theme.Font}"/><Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="FontSize" Value="{StaticResource SizeSmall}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToolTip">
+    <Border Background="{StaticResource Bar}" BorderBrush="{StaticResource Rail}" BorderThickness="1" CornerRadius="{StaticResource Round}" Padding="9,5" MaxWidth="320"><ContentPresenter><ContentPresenter.Resources><Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style></ContentPresenter.Resources></ContentPresenter></Border></ControlTemplate></Setter.Value></Setter></Style>
+  <Style TargetType="ScrollBar"><Setter Property="Width" Value="10"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+    <Track x:Name="PART_Track" IsDirectionReversed="True">
+      <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Style="{StaticResource Rail.Part}"/></Track.DecreaseRepeatButton>
+      <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Style="{StaticResource Rail.Part}"/></Track.IncreaseRepeatButton>
+      <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="Transparent"><Border x:Name="Bar" Width="6" CornerRadius="3" Background="{StaticResource Edge}" Opacity="0.7"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bar" Property="Opacity" Value="1"/><Setter TargetName="Bar" Property="Width" Value="8"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track>
+  </ControlTemplate></Setter.Value></Setter></Style>
+</ResourceDictionary>

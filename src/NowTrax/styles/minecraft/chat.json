@@ -1,0 +1,28 @@
+{
+  "header": {
+    "id": "MinecraftChat", "name": "Minecraft", "category": "Games", "order": 112, "picture": true,
+    "type": { "it": "Messaggio in chat", "en": "Chat Message", "fr": "Message du chat", "de": "Chatnachricht", "es": "Mensaje de chat", "pt": "Mensagem no chat" }
+  },
+  // Larga come nel video: 237 pixel del gioco. Tre righe al massimo, appoggiate in basso.
+  "width": 592.5, "height": 67.5, "seconds": 9,
+  "position": { "corner": "BottomLeft", "x": 0, "y": 100 },
+
+  "layers": [
+    { "type": "group", "scale": 2.5, "y": "high - message.height * 2.5", "layers": [
+      {
+        "id": "message", "type": "chat", "font": "TPMine.ttf", "size": 9, "x": 4, "w": 229, "lines": 3, "lineHeight": 9, "baseline": 8, "indent": 4, "start": 8, "z": 1,
+        "parts": [
+          { "text": "{artist} {minecraft.playing}", "color": "#FFFFFF" },
+          { "text": "{title}", "color": "#AA00AA" }
+        ]
+      },
+      { "type": "rect", "w": 237, "h": "message.height", "fill": "#80000000" },
+      { "type": "rect", "w": 2, "h": "message.height", "fill": "#D0D0D0" },
+      { "type": "pixelPicture", "x": 4, "w": 8, "pixels": 16 }
+    ] }
+  ],
+
+  // Nel gioco compare di colpo e sparisce nell'ultimo dei suoi dieci secondi.
+  "in": [],
+  "out": [ { "target": "all", "prop": "opacity", "frames": [[0, 1], [200, 0.64], [400, 0.36], [600, 0.16], [800, 0.04], [1000, 0]] } ]
+}

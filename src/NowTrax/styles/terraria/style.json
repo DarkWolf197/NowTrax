@@ -1,0 +1,21 @@
+{
+  "header": { "id": "Terraria", "name": "Terraria", "category": "Games", "order": 120, "picture": true },
+  "width": 620, "height": 66, "seconds": 5,
+  "position": { "corner": "BottomRight", "x": 24, "y": 24 },
+
+  // La targhetta dell'obiettivo completato, larga quanto il testo ("card").
+  "layers": [
+    { "type": "group", "x": "right ? wide - card : center ? (wide - card) / 2 : 0", "layers": [
+      { "id": "words", "type": "outlineText", "text": "{title} - {artist}", "font": "TPCraft.ttf", "size": 32, "color": "#FFF014", "stroke": "#141000", "strokeWidth": 2.2, "x": 30, "y": 45, "w": 500 },
+      { "set": { "card": "words.width + 100" } },
+      { "type": "rect", "z": -1, "w": "card", "h": 66, "radius": 13, "fill": "#F01B2A55" },
+      { "type": "rect", "z": -1, "x": 2.5, "y": 2.5, "w": "card - 5", "h": 61, "radius": 11, "fill": "#E6446AAE" },
+      { "type": "rect", "z": -1, "x": 5, "y": 5, "w": "card - 10", "h": 28, "radius": 9, "fill": "#205FA0FF" },
+      { "type": "rect", "x": "card - 58", "y": 11, "w": 44, "h": 44, "radius": 3, "fill": "#5B3A1C" },
+      { "type": "pixelPicture", "x": "card - 54", "y": 15, "w": 36, "pixels": 18 }
+    ] }
+  ],
+
+  "in":  [ { "target": "all", "prop": "opacity", "from": 0, "to": 1, "ms": 450 } ],
+  "out": [ { "target": "all", "prop": "opacity", "from": 1, "to": 0, "ms": 350 } ]
+}

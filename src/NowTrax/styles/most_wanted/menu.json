@@ -1,0 +1,75 @@
+{
+  "header": {
+    "id": "MostWantedMenu", "name": "Most Wanted", "category": "Games", "order": 11, "picture": true,
+    "type": { "it": "Menu", "en": "Menu", "fr": "Menu", "de": "Menü", "es": "Menú", "pt": "Menu" }
+  },
+  "width": 718, "height": 126, "seconds": 5,
+  "position": { "corner": "BottomLeft", "x": 90.5, "y": 44.5 },
+
+  // Misure in pixel del gioco a 900 righe, prese da uno screenshot. I tempi vengono dai fotogrammi del menu.
+  "layers": [
+    { "id": "bar", "type": "group", "layers": [
+      { "id": "frame", "type": "rect", "x": 64, "y": 7.5, "w": 610.5, "h": 111, "fill": "#070707" },
+      { "id": "cap", "type": "path", "x": 664.5, "y": 63, "data": "M 0,-55.5 H 10 A 38.5,55.5 0 0 1 10,55.5 H 0 Z", "fill": "#070707" },
+      { "id": "panel", "type": "rect", "x": 64, "y": 17, "w": 600.5, "h": 92, "fill": [[0, "#3A3A3A"], [0.02, "#0A0A0A"], [0.3, "#161616"], [1, "#868686"]] },
+      { "id": "trax", "type": "stretchText", "text": "TRAX", "font": "Arial", "weight": "Bold", "x": 680, "y": 62.4, "w": 73, "h": 16, "rotate": 90, "fill": "#F2F2F2", "stroke": "#F2F2F2", "strokeWidth": 0.9 }
+    ] },
+    { "id": "disc", "type": "group", "layers": [
+      { "type": "circle", "x": 64, "y": 63, "r": 57.5, "fill": "#070707" },
+      { "type": "circle", "x": 64, "y": 63, "r": 49, "fill": "#050403" },
+      { "type": "circle", "x": 64, "y": 63, "r": 48.5, "fill": { "stripes": "#3E3E3E" } },
+      { "id": "flash", "type": "circle", "x": 64, "y": 63, "r": 48.5, "fill": { "stripes": "#F4F4F4" }, "opacity": 0 }
+    ] },
+    { "id": "comet", "type": "comet", "x": 64, "y": 63, "r": 57, "fill": "#FBEBA6", "cache": "zoom * 1.5" },
+    { "id": "logo", "type": "badge", "x": 64, "y": 63, "r": 48.5, "fill": [[0, "#FFFFFF"], [0.55, "#F2F3F5"], [1, "#B9BDC6"]] },
+    { "id": "lines", "type": "group", "x": 142, "y": 26.5, "layers": [
+      { "type": "heavyText", "text": "{title}", "font": "Aldrich-Regular.ttf", "size": 17.5, "color": "#FFFFFF", "w": 506 },
+      { "type": "heavyText", "text": "{artist}", "if": "hasArtist", "font": "Aldrich-Regular.ttf", "size": 17.5, "color": "#DDDDB4", "y": 28.3, "w": 506 },
+      { "type": "heavyText", "text": "{album}", "if": "hasAlbum", "font": "Aldrich-Regular.ttf", "size": 17.5, "color": "#DDDDB4", "y": "hasArtist ? 56.6 : 28.3", "w": 506 }
+    ] }
+  ],
+
+  "in": [
+    { "target": "comet", "prop": "rotate", "from": 100, "to": -260, "ms": 2400, "loop": true },
+    { "target": "comet", "prop": "opacity", "from": 0, "to": 1, "ms": 250 },
+    { "target": "disc", "prop": "opacity", "from": 0, "to": 1, "delay": 430, "ms": 170 },
+    { "target": "logo", "prop": "opacity", "from": 0, "to": 1, "delay": 560, "ms": 110 },
+    { "target": "logo", "prop": "scale", "from": 1.35, "to": 1, "delay": 560, "ms": 110 },
+    { "target": "bar", "prop": "opacity", "from": 0, "to": 1, "delay": 680, "ms": 1 },
+    { "target": "panel", "prop": "w", "from": 20, "to": 600.5, "delay": 680, "ms": 210 },
+    { "target": "frame", "prop": "w", "from": 30, "to": 610.5, "delay": 680, "ms": 210 },
+    { "target": ["cap", "trax"], "prop": "x", "from": -580.5, "to": 0, "delay": 680, "ms": 210 },
+    { "target": "flash", "prop": "opacity", "live": true, "frames": [[0, 0], [659, 0], [660, 1], [740, 0.8], [870, 0]] },
+    { "target": "lines", "prop": "opacity", "from": 0, "to": 1, "delay": 840, "ms": 70 }
+  ],
+  "out": [
+    { "target": "lines", "prop": "opacity", "from": 1, "to": 0, "ms": 100 },
+    { "target": "panel", "prop": "w", "from": 600.5, "to": 20, "delay": 90, "ms": 170 },
+    { "target": "frame", "prop": "w", "from": 610.5, "to": 30, "delay": 90, "ms": 170 },
+    { "target": ["cap", "trax"], "prop": "x", "from": 0, "to": -580.5, "delay": 90, "ms": 170 },
+    { "target": "bar", "prop": "opacity", "from": 1, "to": 0, "delay": 260, "ms": 1 },
+    { "target": "disc", "prop": "opacity", "from": 1, "to": 0, "delay": 270, "ms": 120 },
+    { "target": "logo", "prop": "opacity", "from": 1, "to": 0, "delay": 290, "ms": 170 },
+    { "target": "logo", "prop": "scale", "from": 1, "to": 1.15, "delay": 270, "ms": 190 },
+    { "target": "comet", "prop": "opacity", "from": 1, "to": 0, "delay": 550, "ms": 700 }
+  ],
+
+  // Se il brano cambia col banner aperto: la barra si richiude nel cerchio, cambia il testo e si riapre.
+  "swap": {
+    "out": [
+      { "target": "lines", "prop": "opacity", "from": 1, "to": 0, "ms": 100 },
+      { "target": "panel", "prop": "w", "from": 600.5, "to": 20, "delay": 90, "ms": 170 },
+      { "target": "frame", "prop": "w", "from": 610.5, "to": 30, "delay": 90, "ms": 170 },
+      { "target": ["cap", "trax"], "prop": "x", "from": 0, "to": -580.5, "delay": 90, "ms": 170 }
+    ],
+    "wait": 300,
+    "refresh": ["lines"],
+    "in": [
+      { "target": "panel", "prop": "w", "from": 20, "to": 600.5, "ms": 210 },
+      { "target": "frame", "prop": "w", "from": 30, "to": 610.5, "ms": 210 },
+      { "target": ["cap", "trax"], "prop": "x", "from": -580.5, "to": 0, "ms": 210 },
+      { "target": "flash", "prop": "opacity", "frames": [[0, 1], [80, 0.8], [210, 0]] },
+      { "target": "lines", "prop": "opacity", "from": 0, "to": 1, "delay": 160, "ms": 70 }
+    ]
+  }
+}

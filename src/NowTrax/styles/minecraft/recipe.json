@@ -1,0 +1,37 @@
+{
+  "header": {
+    "id": "MinecraftRecipe", "name": "Minecraft", "category": "Games", "order": 111, "picture": true,
+    "type": { "it": "Ricetta sbloccata", "en": "Recipe Unlocked", "fr": "Recette débloquée", "de": "Rezept freigeschaltet", "es": "Receta desbloqueada", "pt": "Receita desbloqueada" }
+  },
+  // Come nel video a 1440 righe, dove un pixel del gioco ne vale 4: qui 2,5, che torna un numero intero a 1080, 1440 e 2160.
+  "width": 400, "height": 80, "seconds": 5.6,
+  "position": { "corner": "TopRight", "x": 0, "y": 0 },
+
+  // La ricetta sbloccata: lo stesso riquadro in chiaro, senza ombra sotto le scritte.
+  "layers": [
+    { "type": "group", "scale": 2.5, "layers": [
+      { "type": "path", "data": "M 2,0 H 157 V 1 H 158 V 2 H 159 V 3 H 160 V 29 H 160 V 30 H 159 V 31 H 157 V 32 H 3 V 31 H 2 V 30 H 1 V 29 H 0 V 3 H 0 V 2 H 1 V 1 H 2 Z", "fill": "#000000" },
+      { "type": "path", "data": "M 2,1 H 157 V 2 H 158 V 3 H 159 V 29 H 159 V 30 H 158 V 31 H 3 V 30 H 2 V 29 H 1 V 3 H 1 V 2 H 2 Z", "fill": "#AAAAAA" },
+      { "type": "path", "data": "M 4,3 H 156 V 4 H 157 V 28 H 156 V 29 H 4 V 28 H 3 V 4 H 4 Z", "fill": "#DEDEDE" },
+      { "type": "pixelPicture", "x": 8, "y": 8, "w": 16, "pixels": 16 },
+      // Il banco da lavoro nell'angolo, a sei decimi della grandezza degli altri oggetti.
+      { "type": "group", "x": 3, "y": 3, "scale": 0.6, "layers": [
+        { "type": "path", "data": "M 1,4.2 L 8,7.7 V 15.4 L 1,11.9 Z", "fill": "#7A5F38" },
+        { "type": "path", "data": "M 15,4.2 L 8,7.7 V 15.4 L 15,11.9 Z", "fill": "#54401F" },
+        { "type": "path", "data": "M 1,4.2 L 8,7.7 V 9.2 L 1,5.7 Z M 1,10.8 L 8,14.3 V 15.4 L 1,11.9 Z M 4,6.6 L 5,7.1 V 12.9 L 4,12.4 Z", "fill": "#3E2C16" },
+        { "type": "path", "data": "M 15,4.2 L 8,7.7 V 9.2 L 15,5.7 Z M 15,10.8 L 8,14.3 V 15.4 L 15,11.9 Z M 12,6.6 L 11,7.1 V 12.9 L 12,12.4 Z", "fill": "#2E2010" },
+        { "type": "path", "data": "M 8,0.7 L 15,4.2 L 8,7.7 L 1,4.2 Z", "fill": "#4A2C1C" },
+        { "type": "path", "data": "M 8,1.7 L 13,4.2 L 8,6.7 L 3,4.2 Z", "fill": "#B0653E" },
+        { "type": "path", "data": "M 6.3,2.55 L 11.3,5.05 M 4.7,3.35 L 9.7,5.85 M 9.7,2.55 L 4.7,5.05 M 11.3,3.35 L 6.3,5.85", "stroke": "#6E3B25", "strokeWidth": 0.5 }
+      ] },
+      { "type": "text", "text": "{title}", "font": "TPMine.ttf", "size": 9, "color": "#500050", "x": 30, "y": 14, "w": 124 },
+      { "type": "text", "text": "{artist}", "font": "TPMine.ttf", "size": 9, "color": "#000000", "x": 30, "y": 25, "w": 124 }
+    ] }
+  ],
+
+  // Entra e esce accelerando, come nel gioco.
+  "in":  [
+    { "target": "all", "prop": "x", "from": "right ? wide : -wide", "to": 0, "ms": 600, "ease": "softIn" }
+  ],
+  "out": [ { "target": "all", "prop": "x", "from": 0, "to": "right ? wide : -wide", "ms": 600, "ease": "softIn" } ]
+}

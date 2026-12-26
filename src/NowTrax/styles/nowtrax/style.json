@@ -1,0 +1,62 @@
+{
+  "header": { "id": "TraxPop", "name": "NowTrax", "category": "Default", "order": 10, "picture": true, "color": true },
+  "width": 800, "height": 124, "seconds": 6,
+  "position": { "corner": "TopLeft", "x": 0, "y": 40 },
+
+  // Tre lastre inclinate: accento (equalizzatore), copertina, testo. Entrano una da sotto l'altra.
+  // A destra l'ordine si specchia: la lastra colorata sta sempre attaccata al bordo dello schermo.
+  "layers": [
+    { "set": { "away": "right ? 800 : -800" } },
+    { "id": "words", "type": "group", "y": 4, "layers": [
+      { "type": "group", "x": "right ? 618 - slab + 28 : 212", "y": "(116 - tall) / 2", "layers": [
+        { "set": { "tall": "16.8 + 35 + 23 * hasArtist + 19 * hasAlbum" } },
+        { "id": "label", "type": "text", "text": "{banner.now|upper}  /  {app|upper}", "font": "Barlow-MediumItalic.ttf", "weight": "SemiBold", "size": 14, "color": "accent.text", "y": 14, "w": 502 },
+        { "id": "song", "type": "text", "text": "{title|upper}", "font": "Barlow-MediumItalic.ttf", "weight": "Bold", "size": "title.length > 26 ? 26 : 32", "color": "#FFFFFF", "y": 45.97, "w": 502 },
+        { "id": "artist", "type": "text", "if": "hasArtist", "text": "{artist}", "font": "Barlow-MediumItalic.ttf", "weight": "SemiBold", "size": 20, "color": "#E3E7EE", "y": 70.97, "w": 502 },
+        { "id": "album", "type": "text", "if": "hasAlbum", "text": "{album}", "font": "Barlow-MediumItalic.ttf", "size": 16, "color": "#9AA3B2", "y": "67.63 + 23 * hasArtist", "w": 502 },
+        // La lastra è larga quanto la riga più lunga.
+        { "set": { "slab": "max(192, label.width, song.width)" } },
+        { "if": "hasArtist", "set": { "slab": "max(slab, artist.width)" } },
+        { "if": "hasAlbum", "set": { "slab": "max(slab, album.width)" } },
+        { "set": { "slab": "slab + 58" } }
+      ] },
+      { "type": "rect", "z": -2, "x": "right ? 611 - slab : 182", "w": "slab + 7", "h": 116, "skew": -12, "pivot": [0, 58], "fill": "accent" },
+      { "type": "rect", "z": -1, "x": "right ? 618 - slab : 182", "w": "slab", "h": 116, "skew": -12, "pivot": [0, 58], "fill": "#F2101319" }
+    ] },
+    { "id": "cover", "type": "group", "x": "right ? 605.5 : 53.5", "y": 4, "layers": [
+      { "type": "path", "data": "M 25,0 L 141,0 116,116 0,116 Z", "fill": "#1D222C" },
+      { "type": "path", "data": "M 25,0 L 141,0 116,116 0,116 Z", "fill": "picture" }
+    ] },
+    { "id": "accent", "type": "group", "x": "right ? 734 : 0", "y": 4, "layers": [
+      { "type": "rect", "x": "right ? 0 : -30", "w": 96, "h": 116, "skew": -12, "pivot": [0, 58], "fill": "accent" },
+      { "type": "group", "x": "right ? 18 : 12", "y": 36, "skew": -12, "pivot": [0, 22], "layers": [
+        { "id": "bar{i}", "type": "rect", "repeat": 4, "x": "1.5 + i * 9", "w": 6, "h": 44, "scale": [1, 0.25], "pivot": [3, 44], "fill": "accent.on" }
+      ] }
+    ] }
+  ],
+
+  "in": [
+    { "target": "accent", "prop": "x", "from": "away / 6", "to": 0, "ms": 260, "ease": "out" },
+    { "target": "cover", "prop": "x", "from": "away / 2.5", "to": 0, "delay": 90, "ms": 380, "ease": "out" },
+    { "target": "words", "prop": "x", "from": "away", "to": 0, "delay": 170, "ms": 480, "ease": "out" },
+    { "target": "label", "prop": "opacity", "from": 0, "to": 1, "delay": 430, "ms": 220 },
+    { "target": "label", "prop": "x", "from": "right ? 50 : -50", "to": 0, "delay": 430, "ms": 320, "ease": "out" },
+    { "target": "song", "prop": "opacity", "from": 0, "to": 1, "delay": 500, "ms": 220 },
+    { "target": "song", "prop": "x", "from": "right ? 50 : -50", "to": 0, "delay": 500, "ms": 320, "ease": "out" },
+    { "target": "artist", "prop": "opacity", "from": 0, "to": 1, "delay": 570, "ms": 220 },
+    { "target": "artist", "prop": "x", "from": "right ? 50 : -50", "to": 0, "delay": 570, "ms": 320, "ease": "out" },
+    { "target": "album", "prop": "opacity", "from": 0, "to": 1, "delay": 640, "ms": 220 },
+    { "target": "album", "prop": "x", "from": "right ? 50 : -50", "to": 0, "delay": 640, "ms": 320, "ease": "out" },
+    // L'equalizzatore: ogni barra col suo tempo.
+    { "target": "bar0", "prop": "scaleY", "from": 0.2, "to": 1, "ms": 310, "ease": "sine", "loop": "back" },
+    { "target": "bar1", "prop": "scaleY", "from": 0.2, "to": 0.88, "ms": 230, "ease": "sine", "loop": "back" },
+    { "target": "bar2", "prop": "scaleY", "from": 0.2, "to": 0.76, "ms": 380, "ease": "sine", "loop": "back" },
+    { "target": "bar3", "prop": "scaleY", "from": 0.2, "to": 1, "ms": 270, "ease": "sine", "loop": "back" }
+  ],
+  "out": [
+    { "target": ["label", "song", "artist", "album"], "prop": "opacity", "from": 1, "to": 0, "ms": 120 },
+    { "target": "words", "prop": "x", "from": 0, "to": "away", "delay": 60, "ms": 340, "ease": "in" },
+    { "target": "cover", "prop": "x", "from": 0, "to": "away / 2.5", "delay": 180, "ms": 280, "ease": "in" },
+    { "target": "accent", "prop": "x", "from": 0, "to": "away / 6", "delay": 300, "ms": 200, "ease": "in" }
+  ]
+}

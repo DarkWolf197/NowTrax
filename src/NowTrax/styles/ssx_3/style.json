@@ -1,0 +1,28 @@
+{
+  "header": { "id": "Ssx3", "name": "SSX 3", "category": "Games", "order": 90 },
+  "width": 486, "height": 197, "seconds": 10.4,
+  "position": { "corner": "BottomLeft", "x": 46, "y": 37 },
+
+  // Il riquadro di EA Radio BIG, dal video di una discesa su PS2.
+  "layers": [
+    { "type": "path", "data": "M 0,52 H 8 V 20 H 18 V 8 H 30 V 2 H 478 V 11 H 486 V 100 H 481 V 170 L 452,197 H 9 L 0,188 Z", "fill": "#F21D6699" },
+    { "type": "path", "data": "M 9,48 L 22,34 V 8 H 98 L 105,0 H 478 V 11 H 486 V 96 H 478 V 160 L 452,186 H 23 L 9,172 Z", "fill": "#F22C83BE" },
+    { "id": "words", "type": "group", "layers": [
+      { "type": "outlineText", "text": "{app|upper} RADIO", "font": "TPRadio.ttf", "size": 30, "color": "#07111B", "stroke": "#07111B", "strokeWidth": 1, "x": 53, "y": 54, "w": 418 },
+      { "type": "outlineText", "text": "{title}", "font": "TPRadio.ttf", "size": 28, "color": "#DFE6E8", "stroke": "#DFE6E8", "strokeWidth": 0.45, "x": 53, "y": 94, "w": 418 },
+      { "type": "outlineText", "text": "{artist}", "font": "TPRadio.ttf", "size": 28, "color": "#07111B", "stroke": "#07111B", "strokeWidth": 0.45, "x": 53, "y": 133, "w": 418 },
+      { "type": "outlineText", "text": "{album}", "font": "TPRadio.ttf", "size": 28, "color": "#07111B", "stroke": "#07111B", "strokeWidth": 0.45, "x": 53, "y": 165, "w": 418 }
+    ] },
+    { "set": { "away": "right ? 540 : -540" } }
+  ],
+
+  // Il riquadro entra dal bordo, poi compaiono le scritte; in uscita il contrario.
+  "in": [
+    { "target": "all", "prop": "x", "frames": [[0, "away"], [60, "away * 0.79"], [130, "away * 0.43"], [200, "away * 0.19"], [270, "away * 0.05"], [330, 0]] },
+    { "target": "words", "prop": "opacity", "frames": [[0, 0], [380, 0], [680, 1]] }
+  ],
+  "out": [
+    { "target": "words", "prop": "opacity", "frames": [[0, 1], [270, 0]] },
+    { "target": "all", "prop": "x", "frames": [[0, 0], [270, 0], [340, "away * 0.06"], [400, "away * 0.18"], [470, "away * 0.38"], [540, "away * 0.72"], [600, "away"]] }
+  ]
+}

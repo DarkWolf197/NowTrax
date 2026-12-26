@@ -1,0 +1,52 @@
+{
+  "header": { "id": "Underground", "name": "Underground", "category": "Games", "order": 20, "picture": true },
+  "width": 660, "height": 180, "seconds": 5.2,
+  "position": { "corner": "BottomLeft", "x": 41, "y": 21 },
+
+  // Dal video del menu: misure e tempi vengono dai fotogrammi, riportati da 16:9 a 4:3 perché il video è allargato. Il punto 0,0 è il centro del disco.
+  "layers": [
+    { "type": "group", "x": 85, "y": 90, "layers": [
+      { "id": "bar", "type": "group", "layers": [
+        { "id": "strip", "type": "group", "clip": [0, -60, 525, 130], "layers": [
+          { "type": "rect", "y": -52, "w": 525, "h": 110, "fill": "#EB022A42" },
+          { "type": "rect", "y": -48, "w": 521, "h": 102, "fill": "#EB011C2C" }
+        ] },
+        { "id": "tab", "type": "group", "layers": [
+          { "type": "path", "data": "M 0,-31 L 29,-16 V 19 L 0,37 Z", "fill": "#EB022A42" },
+          { "type": "stretchText", "text": "TRAX", "font": "Arial", "x": 10, "y": 3, "w": 48, "h": 13, "rotate": 90, "fill": "#2F6D92" }
+        ] }
+      ] },
+      { "id": "halo", "type": "group", "layers": [ { "type": "circle", "r": 64, "fill": "#F2033350" } ] },
+      { "id": "lines", "type": "group", "layers": [
+        { "type": "text", "text": "{artist}", "font": "TPUnder.ttf", "size": 32, "color": "#A9D3DF", "x": 73, "y": -13, "w": 425, "scale": [1.02, 1] },
+        { "type": "text", "text": "\"{title}\"", "font": "TPUnder.ttf", "size": 24.5, "color": "#A9D3DF", "x": 73, "y": 14, "w": 425, "scale": [1.02, 1] },
+        { "type": "text", "text": "{album}", "font": "TPUnder.ttf", "size": 24.5, "color": "#A9D3DF", "x": 73, "y": 42.5, "w": 425, "scale": [1.02, 1] }
+      ] },
+      { "id": "disc", "type": "group", "layers": [
+        { "type": "circle", "r": 57, "fill": [[0, "#FFFFFF"], [0.45, "#8FA3B0"], [1, "#E9EFF3"]] },
+        { "type": "circle", "r": 52.5, "fill": [[0, "#8FA0AC"], [0.5, "#F6F9FB"], [1, "#7F929F"]] },
+        { "type": "badge", "r": 50, "fill": [[0, "#2A8FD6"], [1, "#0B4F92"]] }
+      ] }
+    ] }
+  ],
+
+  // La barra scatta più volte prima di aprirsi: la linguetta segue il bordo.
+  "in": [
+    { "target": "disc", "prop": "scale", "frames": [[0, 0], [30, 0.66], [60, 0.33], [100, 0.5], [130, 0.83], [160, 0.83], [200, 0.5], [230, 0.5], [260, 0.95], [300, 1.13], [350, 1.1], [400, 1]] },
+    { "target": "halo", "prop": "opacity", "frames": [[0, 0], [380, 0], [400, 1]] },
+    { "target": "halo", "prop": "scale", "frames": [[0, 1.15], [400, 1.15], [430, 1]] },
+    { "target": "bar", "prop": "opacity", "frames": [[0, 0], [420, 0], [430, 0.4], [460, 1]] },
+    { "target": "strip", "prop": "reveal", "frames": [[0, 347], [430, 347], [460, 193], [500, 142], [530, 193], [560, 257], [600, 434], [630, 525]] },
+    { "target": "tab", "prop": "x", "frames": [[0, 347], [430, 347], [460, 193], [500, 142], [530, 193], [560, 257], [600, 434], [630, 525]] },
+    { "target": "lines", "prop": "opacity", "frames": [[0, 0], [660, 0], [730, 1]] }
+  ],
+  "out": [
+    { "target": "lines", "prop": "opacity", "frames": [[0, 1], [55, 0]] },
+    { "target": "strip", "prop": "reveal", "frames": [[0, 525], [30, 525], [60, 467], [100, 375], [130, 375], [160, 345], [200, 73], [220, 0]] },
+    { "target": "tab", "prop": "x", "frames": [[0, 525], [30, 525], [60, 467], [100, 375], [130, 375], [160, 345], [200, 73], [220, 0]] },
+    { "target": "bar", "prop": "opacity", "frames": [[0, 1], [200, 1], [215, 0]] },
+    { "target": "halo", "prop": "opacity", "frames": [[0, 1], [150, 1], [200, 0]] },
+    { "target": "disc", "prop": "scale", "frames": [[0, 1], [100, 1], [130, 1.25], [160, 1.4], [200, 1.15], [230, 1], [420, 1], [460, 1.1], [500, 0.66], [530, 0.5]] },
+    { "target": "disc", "prop": "opacity", "frames": [[0, 1], [470, 1], [500, 0.5], [530, 0]] }
+  ]
+}

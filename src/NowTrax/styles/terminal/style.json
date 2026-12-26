@@ -1,0 +1,33 @@
+{
+  "header": {
+    "id": "Terminal", "category": "Default", "order": 60,
+    "name": { "it": "Terminale", "en": "Terminal" }
+  },
+  "width": 600, "height": 164, "seconds": 6,
+  "position": { "corner": "TopLeft", "x": 40, "y": 40 },
+  "typing": { "ms": 14, "caret": "█" },
+
+  "layers": [
+    { "id": "screen", "type": "group", "pivot": [300, 82], "layers": [
+      { "type": "rect", "w": 600, "h": 164, "radius": 6, "fill": "#F2050A06" },
+      { "type": "rect", "x": 0.5, "y": 0.5, "w": 599, "h": 163, "radius": 6, "stroke": "#1E6B35", "strokeWidth": 1.5 },
+      { "type": "path", "data": "M 0,30 H 600", "stroke": "#1E6B35", "strokeWidth": 1.5 },
+      { "type": "text", "text": "nowtrax", "font": "Consolas", "size": 15, "color": "#2BA64E", "x": 14, "y": 20 },
+      { "type": "text", "text": "{time}", "font": "Consolas", "size": 15, "color": "#2BA64E", "x": 545, "y": 20 },
+      { "type": "text", "text": "> now-playing --app {app|slug}", "typing": true, "font": "Consolas", "size": 19, "color": "#2BA64E", "x": 16, "y": 56, "w": 570 },
+      { "type": "text", "text": "{term.title|pad10}{title}", "typing": true, "font": "Consolas", "size": 21, "color": "#4CFF7C", "x": 16, "y": 86, "w": 570 },
+      { "type": "text", "if": "hasArtist", "text": "{term.artist|pad10}{artist}", "typing": true, "font": "Consolas", "size": 21, "color": "#4CFF7C", "x": 16, "y": 113, "w": 570 },
+      { "type": "text", "if": "!hasArtist", "text": "{term.artist|pad10}?", "typing": true, "font": "Consolas", "size": 21, "color": "#4CFF7C", "x": 16, "y": 113, "w": 570 },
+      { "type": "text", "if": "hasAlbum", "text": "{term.album|pad10}{album}", "typing": true, "font": "Consolas", "size": 21, "color": "#4CFF7C", "x": 16, "y": 140, "w": 570 },
+      { "type": "text", "if": "!hasAlbum", "text": "{term.album|pad10}?", "typing": true, "font": "Consolas", "size": 21, "color": "#4CFF7C", "x": 16, "y": 140, "w": 570 },
+      // Le righe del tubo catodico.
+      { "type": "rect", "repeat": 33, "x": 1, "y": "32 + i * 4", "w": 598, "h": 1, "fill": "#30000000" }
+    ] }
+  ],
+
+  "in":  [ { "target": "screen", "prop": "scaleY", "from": 0.02, "to": 1, "ms": 180, "ease": "out" } ],
+  "out": [
+    { "target": "screen", "prop": "scaleY", "from": 1, "to": 0.012, "ms": 150, "ease": "in" },
+    { "target": "screen", "prop": "scaleX", "from": 1, "to": 0, "delay": 140, "ms": 130, "ease": "in" }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "header": { "id": "Undertale", "name": "Undertale", "category": "Games", "order": 180, "picture": true },
+  "width": 1084, "height": 285, "seconds": 6,
+  "position": { "corner": "BottomCenter", "x": 0, "y": 15 },
+
+  // La finestra di dialogo. Un pixel del gioco (640x480) vale 1,875.
+  // Un titolo più lungo di 23 lettere va a capo, come i discorsi del gioco, e prende il posto dell'album ("two").
+  "layers": [
+    { "set": { "two": "title.tail23.length > 0", "next": "title.tail23.length > 0 ? 122 : 86" } },
+    { "type": "group", "scale": 1.875, "layers": [
+      { "type": "rect", "w": 578, "h": 152, "fill": "#FFFFFF" },
+      { "type": "rect", "x": 6, "y": 6, "w": 566, "h": 140, "fill": "#000000" },
+      { "type": "pixelPicture", "x": 26, "y": 28, "w": 96, "pixels": 24 },
+      { "type": "text", "text": "*", "font": "TPBones.ttf", "size": 35, "x": 146, "y": 50, "scale": [1.14, 1] },
+      { "type": "text", "text": "{title|head23}", "typing": true, "font": "TPBones.ttf", "size": 35, "x": 178, "y": 50, "w": "380 / 1.14", "scale": [1.14, 1] },
+      { "type": "text", "if": "two", "text": "{title|tail23}", "typing": true, "font": "TPBones.ttf", "size": 35, "x": 178, "y": 86, "w": "380 / 1.14", "scale": [1.14, 1] },
+      { "type": "text", "text": "*", "font": "TPBones.ttf", "size": 35, "x": 146, "y": "next", "scale": [1.14, 1] },
+      { "type": "text", "text": "{artist}", "typing": true, "font": "TPBones.ttf", "size": 35, "x": 178, "y": "next", "w": "380 / 1.14", "scale": [1.14, 1] },
+      { "type": "text", "if": "!two", "text": "{album}", "typing": true, "font": "TPBones.ttf", "size": 35, "color": "#A8A8A8", "x": 178, "y": 122, "w": "380 / 1.14", "scale": [1.14, 1] }
+    ] }
+  ],
+
+  "in":  [ { "target": "all", "prop": "opacity", "from": 0, "to": 1, "ms": 450 } ],
+  "out": [ { "target": "all", "prop": "opacity", "from": 1, "to": 0, "ms": 350 } ]
+}

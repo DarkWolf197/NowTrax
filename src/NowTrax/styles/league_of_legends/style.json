@@ -1,0 +1,48 @@
+{
+  "header": { "id": "League", "name": "League of Legends", "category": "Games", "order": 260, "picture": true },
+  "width": 760, "height": 250, "seconds": 3.7,
+  "position": { "corner": "TopCenter", "x": 0, "y": 84 },
+
+  // L'annuncio della penta, ridisegnato da un video.
+  "layers": [
+    { "id": "whole", "type": "group", "pivot": [380, 110], "layers": [
+    { "type": "rect", "y": 74, "w": 760, "h": 72,
+      "fill": { "direction": "right", "stops": [[0, "#00051A20"], [0.28, "#D0051A20"], [0.72, "#D0051A20"], [1, "#00051A20"]] },
+      "mask": [[0, "#30FFFFFF"], [0.25, "#FFFFFFFF"], [0.75, "#FFFFFFFF"], [1, "#30FFFFFF"]] },
+    { "type": "group", "shadow": { "blur": 9, "opacity": 0.8, "color": "#2C8CFF" }, "layers": [
+      { "type": "group", "x": 380, "mirror": true, "layers": [
+      // le punte ai lati dell'anello
+      { "type": "path", "data": "M 30,80 L 40,60 L 45,34 L 51,55 L 60,70 L 62,80 Z", "fill": [[0, "#E81C4FA8"], [0.6, "#E82E8BE0"], [1, "#E82F6FD0"]], "stroke": "#6FC4F4", "strokeWidth": 1.6 },
+      { "type": "path", "data": "M 62,80 L 68,66 L 78,60 L 84,72 L 92,80 Z", "fill": [[0, "#E81C4FA8"], [0.6, "#E82E8BE0"], [1, "#E82F6FD0"]], "stroke": "#6FC4F4", "strokeWidth": 1.4 },
+      { "type": "path", "data": "M 78,61 L 100,66 L 91,71 L 105,78 L 91,79 L 84,71 Z", "fill": [[0, "#E81C4FA8"], [0.6, "#E82E8BE0"], [1, "#E82F6FD0"]], "stroke": [[0, "#F0DBA4"], [1, "#8C6A34"]], "strokeWidth": 1.4 },
+      { "type": "path", "data": "M 0,84 L 160,84.6 L 84,81 H 0 Z", "fill": "#6FC4F4" },
+      // il bordo sotto la scritta
+      { "type": "path", "data": "M 60,141 L 74,139 L 180,143 L 82,146 L 68,155 L 58,147 Z", "fill": [[0, "#E81C4FA8"], [0.6, "#E82E8BE0"], [1, "#E82F6FD0"]], "stroke": "#6FC4F4", "strokeWidth": 1.2 },
+      // lo scudo a canne
+      { "type": "path", "data": "M 0,142 L 40,140 L 45,148 L 30,155 L 0,160 Z", "fill": [[0, "#E81C4FA8"], [0.6, "#E82E8BE0"], [1, "#E82F6FD0"]], "stroke": "#6FC4F4", "strokeWidth": 1.6 },
+      { "type": "path", "data": "M 0,164 L 5,163 V 224 L 0,231 Z", "fill": [[0, "#E81C4FA8"], [0.6, "#E82E8BE0"], [1, "#E82F6FD0"]], "stroke": "#6FC4F4", "strokeWidth": 1.6 },
+      { "type": "path", "data": "M 10,162 L 20,160 V 222 L 10,212 Z", "fill": [[0, "#E81C4FA8"], [0.6, "#E82E8BE0"], [1, "#E82F6FD0"]], "stroke": "#6FC4F4", "strokeWidth": 1.6 },
+      { "type": "path", "data": "M 24,159 L 36,155 L 38,212 L 26,200 Z", "fill": [[0, "#E81C4FA8"], [0.6, "#E82E8BE0"], [1, "#E82F6FD0"]], "stroke": "#6FC4F4", "strokeWidth": 1.6 },
+      { "type": "path", "each": { "top": [0, 15, 30] }, "strokeWidth": 1.5, "stroke": [[0, "#F0DBA4"], [1, "#8C6A34"]],
+        "data": "M {43 + top * 0.1},{162 + top} L {60 - top * 0.3},{147 + top} L {57 - top * 0.3},{157 + top} L {44 + top * 0.1},{170 + top} Z" }
+      ] },
+      { "type": "path", "data": "M 377,140 H 383 L 382,152 L 380,157 L 378,152 Z", "fill": [[0, "#F0DBA4"], [1, "#8C6A34"]] }
+    ] },
+    { "type": "group", "x": 380, "y": 46, "layers": [
+      { "type": "path", "data": "M -30,34 A 42,42 0 0 1 -24,-34 A 37,37 0 0 0 -30,34 Z M 30,34 A 42,42 0 0 0 24,-34 A 37,37 0 0 1 30,34 Z", "fill": "#2E8BD8", "stroke": [[0, "#F0DBA4"], [1, "#8C6A34"]], "strokeWidth": 1.2 },
+      { "type": "circle", "r": 33, "fill": [[0, "#F0DBA4"], [1, "#8C6A34"]] },
+      { "type": "circle", "r": 30.5, "fill": "#0A1A3A" },
+      { "type": "circle", "r": 30, "fill": "picture" }
+    ] },
+    { "type": "outlineText", "text": "{title|upper}", "font": "TPNexus.ttf", "size": 43, "color": [[0, "#F7E3BC"], [0.55, "#D9B27A"], [1, "#B4854C"]], "stroke": "#120D06", "strokeWidth": 1.8, "align": "center", "x": 380, "y": 122, "w": 690, "stretch": 1.05 },
+    { "type": "text", "text": "{artist}", "font": "TPNexus.ttf", "size": 16, "color": "#E9DCBB", "align": "center", "x": 380, "y": 139, "w": 560 }
+    ] }
+  ],
+
+  // Compare grande e sbiadito, poi scatta alla misura giusta.
+  "in": [
+    { "target": "whole", "prop": "scale", "frames": [[0, 1.55], [350, 1.6], [410, 1]] },
+    { "target": "whole", "prop": "opacity", "frames": [[0, 0], [120, 0.55], [350, 0.45], [410, 1]] }
+  ],
+  "out": [ { "target": "whole", "prop": "opacity", "from": 1, "to": 0, "ms": 280 } ]
+}

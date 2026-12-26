@@ -1,0 +1,41 @@
+{
+  "header": { "id": "Carbon", "name": "Carbon", "category": "Games", "order": 40 },
+  "width": 540, "height": 108, "seconds": 6,
+  "position": { "corner": "BottomRight", "x": 60, "y": 50 },
+
+  // Dal menu di pausa: una riga che scorre e finisce nell'altoparlante.
+  "layers": [
+    { "id": "strip", "type": "group", "x": 29, "y": 54, "clip": [0, -30, 455, 60], "layers": [
+      { "type": "rect", "y": -21, "w": 455, "h": 42, "fill": { "direction": "right", "stops": [[0, "#00000000"], [0.25, "#E6000000"], [1, "#F2000000"]] } },
+      { "type": "rect", "each": { "top": [-21, 16.8] }, "y": "top", "w": 455, "h": 4.2, "fill": { "direction": "right", "stops": [[0, "#0044978A"], [0.3, "#A0357468"], [1, "#FF44978A"]] } },
+      { "type": "group", "x": 105, "y": -17, "w": 335, "h": 34, "mask": { "direction": "right", "stops": [[0, "#00FFFFFF"], [0.1, "#FFFFFFFF"], [0.84, "#FFFFFFFF"], [1, "#10FFFFFF"]] }, "layers": [
+        { "type": "ticker", "y": -1.5, "w": 335, "h": 34, "font": "TraxPopCondensed.ttf", "size": 27, "speed": 62, "gap": 70, "delay": 1100, "parts": [
+          { "text": "Song: ", "color": "#9A9A9A" },
+          { "text": "{title}", "color": "#FFFFFF" },
+          { "text": " - {artist}", "color": "#FFFFFF", "if": "hasArtist" }
+        ] }
+      ] }
+    ] },
+    { "id": "icon", "type": "group", "x": 484, "y": 54, "layers": [
+      { "type": "circle", "r": 50, "stroke": "#904A8F86", "strokeWidth": 2.4 },
+      { "type": "circle", "r": 46, "fill": "#59101A1A" },
+      { "id": "ring", "type": "group", "layers": [
+        { "type": "path", "data": "M 35.71,13 A 38,38 0 0 1 -5.29,37.63 M -13,35.71 A 38,38 0 0 1 -37.63,-5.29 M -35.71,-13 A 38,38 0 0 1 5.29,-37.63 M 13,-35.71 A 38,38 0 0 1 37.63,5.29", "stroke": "#C03E8278", "strokeWidth": 9 }
+      ] },
+      { "type": "circle", "r": 31, "fill": "#F0080A0A" },
+      { "type": "circle", "r": 27.5, "fill": "#36A899" },
+      { "type": "path", "data": "M 3,-16 L 13,-5 H 22 V 5 H 13 L 3,16 Z", "fill": "#07100F" },
+      { "type": "path", "data": "M -3.29,6.18 A 7,7 0 0 1 -3.29,-6.18 M -6.1,11.48 A 13,13 0 0 1 -6.1,-11.48 M -8.92,16.78 A 19,19 0 0 1 -8.92,-16.78", "stroke": "#07100F", "strokeWidth": 2.8 }
+    ] }
+  ],
+
+  "in": [
+    { "target": "ring", "prop": "rotate", "from": 0, "to": 360, "ms": 14000, "loop": true },
+    { "target": "icon", "prop": "opacity", "from": 0, "to": 1, "ms": 200 },
+    { "target": "strip", "prop": "revealLeft", "from": 455, "to": 0, "delay": 180, "ms": 420, "ease": "out" }
+  ],
+  "out": [
+    { "target": "strip", "prop": "revealLeft", "from": 0, "to": 455, "ms": 260, "ease": "in" },
+    { "target": "icon", "prop": "opacity", "from": 1, "to": 0, "delay": 220, "ms": 200 }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "header": {
+    "id": "Cassette", "category": "Default", "order": 30, "color": true,
+    "name": { "it": "Cassetta", "en": "Cassette", "fr": "Cassette", "de": "Kassette", "es": "Casete", "pt": "Fita cassete" }
+  },
+  "width": 336, "height": 216, "seconds": 6,
+  "position": { "corner": "TopLeft", "x": 40, "y": 40 },
+
+  // Una cassetta con il titolo scritto a pennarello.
+  "layers": [
+    { "id": "tape", "type": "group", "x": 6, "y": 4, "layers": [
+      { "type": "rect", "x": 4, "y": 6, "w": 320, "h": 202, "radius": 10, "fill": "#50000000" },
+      { "type": "rect", "w": 320, "h": 202, "radius": 10, "fill": [[0, "#3B3D42"], [1, "#26272B"]] },
+      { "type": "circle", "each": { "left": [12, 308, 12, 308], "top": [12, 12, 190, 190] }, "x": "left", "y": "top", "r": 4, "fill": "#15161A" },
+      { "type": "rect", "x": 22, "y": 16, "w": 276, "h": 134, "radius": 6, "fill": "#F3EAD3" },
+      { "type": "rect", "x": 22, "y": 74, "w": 276, "h": 60, "fill": "accent" },
+      { "type": "rect", "x": 22, "y": 138, "w": 276, "h": 3, "fill": "accent" },
+      { "type": "text", "text": "A", "font": "TraxPopCondensed.ttf", "size": 26, "color": "#2A2A2A", "x": 32, "y": 48, "w": 30 },
+      { "type": "rect", "each": { "top": [45, 68] }, "x": 56, "y": "top", "w": 230, "h": 1, "fill": "#8FA3B5" },
+      { "type": "text", "text": "{title}", "font": "PermanentMarker-Regular.ttf", "size": 21, "color": "#23315E", "x": 60, "y": 42, "w": 226 },
+      { "type": "text", "text": "{artist}", "font": "PermanentMarker-Regular.ttf", "size": 16, "color": "#23315E", "x": 60, "y": 66, "w": 226 },
+      { "type": "rect", "x": 70, "y": 82, "w": 180, "h": 44, "radius": 22, "fill": "#1B1C20" },
+      { "type": "rect", "x": 124, "y": 88, "w": 72, "h": 32, "radius": 3, "fill": "#4A3A30" },
+      { "id": "reel", "type": "group", "each": { "left": [95, 225] }, "x": "left", "y": 104, "layers": [
+        { "type": "circle", "r": 16, "fill": "#EDEDED" },
+        { "type": "circle", "r": 10.5, "fill": "#1B1C20" },
+        { "type": "rect", "repeat": 6, "x": -1.8, "y": -11.5, "w": 3.6, "h": 5, "fill": "#EDEDED", "rotate": "i * 60", "pivot": [1.8, 11.5] }
+      ] },
+      { "type": "path", "data": "M 66,202 L 76,158 H 244 L 254,202 Z", "fill": "#1F2024", "stroke": "#111215", "strokeWidth": 1.5 },
+      { "type": "circle", "each": { "left": [98, 222] }, "x": "left", "y": 186, "r": 6, "fill": "#0C0D0F" },
+      { "type": "rect", "each": { "left": [125, 185] }, "x": "left", "y": 178, "w": 10, "h": 10, "radius": 2, "fill": "#0C0D0F" }
+    ] }
+  ],
+
+  "in": [
+    { "target": "reel", "prop": "rotate", "from": 0, "to": -360, "ms": 2600, "loop": true },
+    { "target": "tape", "prop": "opacity", "from": 0, "to": 1, "ms": 120 },
+    { "target": "tape", "prop": "y", "from": "bottom ? 216 : -216", "to": 0, "ms": 480, "ease": "bounce" }
+  ],
+  "out": [
+    { "target": "tape", "prop": "y", "from": 0, "to": "bottom ? 216 : -216", "ms": 320, "ease": "in" },
+    { "target": "tape", "prop": "opacity", "from": 1, "to": 0, "delay": 220, "ms": 100 }
+  ]
+}

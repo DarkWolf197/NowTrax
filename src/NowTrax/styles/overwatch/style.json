@@ -1,0 +1,29 @@
+{
+  "header": { "id": "Overwatch", "name": "Overwatch", "category": "Games", "order": 240 },
+  "width": 1000, "height": 230, "seconds": 4.3,
+  "position": { "corner": "TopLeft", "x": 120, "y": 300 },
+
+  // L'azione migliore della partita. Le tre righe scorrono piano verso destra per tutto il tempo.
+  "layers": [
+    { "id": "words", "type": "group", "skew": -13, "pivot": [0, 160], "layers": [
+      { "id": "now", "type": "text", "text": "{banner.now|upper}", "font": "TPHero.ttf", "size": 61, "color": "#FFFFFF", "x": 62, "y": 55, "shadow": { "depth": 2, "blur": 6, "opacity": 0.6 } },
+      { "id": "name", "type": "text", "text": "{title|upper}", "font": "TPHero.ttf", "size": 118, "color": "#FFD824", "x": 98, "y": 160, "w": 860, "shadow": { "depth": 3, "blur": 8, "opacity": 0.6 } },
+      { "id": "by", "type": "text", "text": "{banner.by|upper}  {artist|upper}", "font": "TPHero.ttf", "size": 45, "color": "#FFFFFF", "x": 122, "y": 208, "w": 820, "shadow": { "depth": 2, "blur": 6, "opacity": 0.6 } }
+    ] }
+  ],
+
+  // Il nome si accende: prima arancio scuro, poi giallo.
+  "in": [
+    { "target": "words", "prop": "x", "live": true, "frames": [[0, -56], [450, -31], [2450, 0], [4700, 32], [10000, 80]] },
+    { "target": "now", "prop": "opacity", "from": 0, "to": 1, "delay": 50, "ms": 200 },
+    { "target": "name", "prop": "opacity", "from": 0, "to": 1, "delay": 300, "ms": 250 },
+    { "target": "name", "prop": "color", "from": "#C85A10", "to": "#FFD824", "delay": 300, "ms": 500 },
+    { "target": "by", "prop": "opacity", "from": 0, "to": 1, "delay": 800, "ms": 200 }
+  ],
+  "out": [
+    { "target": "by", "prop": "opacity", "from": 1, "to": 0, "ms": 250 },
+    { "target": "name", "prop": "color", "from": "#FFD824", "to": "#C85A10", "delay": 200, "ms": 400 },
+    { "target": "name", "prop": "opacity", "from": 1, "to": 0, "delay": 300, "ms": 350 },
+    { "target": "now", "prop": "opacity", "from": 1, "to": 0, "delay": 400, "ms": 250 }
+  ]
+}

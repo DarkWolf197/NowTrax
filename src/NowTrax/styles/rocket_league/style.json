@@ -1,0 +1,26 @@
+{
+  "header": { "id": "RocketLeague", "name": "Rocket League", "category": "Games", "order": 95 },
+  // La prima riga della chat, in alto a sinistra: misure dal video VFRQYo7WBl4. Niente riquadro, solo l'ombra sfumata delle lettere.
+  "width": 560, "height": 64, "seconds": 5.5,
+  "position": { "corner": "TopLeft", "x": 20, "y": 20 },
+
+  "layers": [
+    // Un'ombra sola è più chiara di quella del gioco: il gruppo ne aggiunge un'altra.
+    { "type": "group", "shadow": { "blur": 6, "opacity": 0.7 }, "layers": [
+      {
+        "type": "chat", "under": false, "font": "TPBoost.ttf", "size": 16.6, "x": 12.8, "y": 7, "w": 536, "lines": 2, "lineHeight": 20, "baseline": 20,
+        "shadow": { "blur": 4, "opacity": 1 },
+        // Tra parentesi quadre il gioco mette il minuto della partita: qui c'è la durata del brano, se il lettore la dice.
+        "parts": [
+          { "if": "songLength", "text": "[{length}]", "color": "#C8C8C8" },
+          { "text": "{artist|upper}", "font": "TPBoostBold.ttf", "color": "#5F80FF" },
+          { "text": ":", "joined": true, "color": "#5F80FF" },
+          { "text": "{title}", "color": "#FFFFFF" }
+        ]
+      }
+    ] }
+  ],
+
+  "in": [ { "target": "all", "prop": "opacity", "from": 0, "to": 1, "ms": 250 } ],
+  "out": [ { "target": "all", "prop": "opacity", "from": 1, "to": 0, "ms": 250 } ]
+}

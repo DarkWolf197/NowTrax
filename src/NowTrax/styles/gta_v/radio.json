@@ -1,0 +1,18 @@
+{
+  "header": { "id": "GtaRadio", "name": "GTA V", "category": "Games", "order": 130, "picture": true, "type": { "en": "Radio", "pt": "Rádio" } },
+  "width": 1000, "height": 200, "seconds": 3,
+  "position": { "corner": "TopCenter", "x": 0, "y": 155 },
+
+  // La stazione radio in auto. Compare e sparisce di colpo.
+  "layers": [
+    { "type": "circle", "x": 500, "y": 47, "r": 45.5, "fill": "#79BBD4" },
+    { "type": "circle", "x": 500, "y": 47, "r": 40.5, "fill": "#000000" },
+    { "type": "circle", "x": 500, "y": 47, "r": 39, "fill": "picture" },
+    { "type": "text", "text": "{app}", "font": "TraxPopCondensed.ttf", "size": 23.5, "align": "center", "x": 500, "y": 123, "w": 900, "fit": 0.42, "shadow": { "depth": 1.5, "blur": 2 } },
+    { "type": "text", "text": "{artist|upper}", "font": "TraxPopCondensed.ttf", "size": 23.5, "align": "center", "x": 500, "y": 153, "w": 900, "fit": 0.42, "shadow": { "depth": 1.5, "blur": 2 } },
+    { "type": "text", "text": "{title}", "font": "TraxPopCondensed.ttf", "size": 23.5, "align": "center", "x": 500, "y": 184, "w": 900, "fit": 0.42, "shadow": { "depth": 1.5, "blur": 2 } }
+  ],
+
+  "in":  [],
+  "out": [ { "target": "all", "prop": "opacity", "from": 0, "to": 0, "ms": 20 } ]
+}

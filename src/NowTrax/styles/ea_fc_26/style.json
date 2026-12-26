@@ -1,0 +1,31 @@
+{
+  "header": { "id": "Fc26", "name": "EA FC 26", "category": "Games", "order": 60, "picture": true },
+  "width": 560, "height": 96, "seconds": 6,
+  "position": { "corner": "BottomRight", "x": 48, "y": 48 },
+
+  // Dalla barra "Currently Playing" del menu musica, con il tempo vero del brano.
+  "layers": [
+    { "type": "group", "clip": [0, 0, 560, 96], "layers": [
+      { "id": "bar", "type": "group", "layers": [
+        { "type": "rect", "w": 560, "h": 96, "fill": "#F211121C" },
+        { "type": "rect", "y": 92, "w": 560, "h": 4, "fill": "#07F468" },
+        { "type": "rect", "x": 10, "y": 9, "w": 74, "h": 74, "fill": "picture" },
+        { "type": "text", "text": "{banner.now}:", "size": 15, "color": "#C9CBD6", "x": 98, "y": 24 },
+        { "type": "text", "if": "hasArtist", "text": "{artist} - {title}", "weight": "SemiBold", "size": 20, "color": "#FFFFFF", "x": 98, "y": 50, "w": 444 },
+        { "type": "text", "if": "!hasArtist", "text": "{title}", "weight": "SemiBold", "size": 20, "color": "#FFFFFF", "x": 98, "y": 50, "w": 444 },
+        { "type": "clock", "size": 14, "color": "#C9CBD6", "x": 98, "y": 76 },
+        { "type": "rect", "x": 146, "y": 70, "w": 392, "h": 4, "fill": "#3A3C4B" },
+        { "type": "progress", "x": 146, "y": 70, "w": 392, "h": 4, "fill": "#FFFFFF" }
+      ] }
+    ] }
+  ],
+
+  "in": [
+    { "target": "bar", "prop": "opacity", "from": 0, "to": 1, "ms": 250 },
+    { "target": "bar", "prop": "y", "from": "bottom ? 96 : -96", "to": 0, "ms": 380, "ease": "out" }
+  ],
+  "out": [
+    { "target": "bar", "prop": "y", "from": 0, "to": "bottom ? 96 : -96", "ms": 300, "ease": "in" },
+    { "target": "bar", "prop": "opacity", "from": 1, "to": 0, "delay": 100, "ms": 200 }
+  ]
+}

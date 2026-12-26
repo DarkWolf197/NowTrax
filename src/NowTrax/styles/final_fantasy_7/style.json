@@ -1,0 +1,24 @@
+{
+  "header": { "id": "FinalFantasy", "name": "Final Fantasy VII", "category": "Games", "order": 220 },
+  "width": 1006, "height": 211, "seconds": 6,
+  "position": { "corner": "TopCenter", "x": 0, "y": 30 },
+  "typing": { "delay": 230 },
+
+  // La finestra blu dei dialoghi. Si apre dal centro, poi il testo si scrive in fretta.
+  "layers": [
+    { "id": "window", "type": "group", "pivot": [503, 105], "layers": [
+      { "type": "rect", "w": 1006, "h": 211, "radius": 9, "fill": "#5A5C60" },
+      { "type": "rect", "x": 2, "y": 2, "w": 1002, "h": 207, "radius": 8, "fill": "#E2E2E6" },
+      { "type": "rect", "x": 6, "y": 6, "w": 994, "h": 199, "radius": 6, "fill": "#8C8C94" },
+      { "type": "rect", "x": 8, "y": 8, "w": 990, "h": 195, "radius": 4, "fill": "#10102C" },
+      { "type": "rect", "x": 10, "y": 10, "w": 986, "h": 191, "radius": 3, "fill": { "direction": "diagonal", "stops": [[0, "#0810B8"], [0.4, "#2828D0"], [1, "#000030"]] } },
+      { "type": "text", "text": "{artist}", "font": "Verdana", "size": 38, "color": "#F0F0F0", "x": 28, "y": 57, "w": 940, "shadow": { "depth": 4 } },
+      { "type": "text", "if": "hasAlbum", "text": "“{title}", "typing": true, "font": "Verdana", "size": 38, "color": "#F0F0F0", "x": 28, "y": 117, "w": 940, "shadow": { "depth": 4 } },
+      { "type": "text", "if": "hasAlbum", "text": "{album}”", "typing": true, "font": "Verdana", "size": 38, "color": "#F0F0F0", "x": 72, "y": 177, "w": 896, "shadow": { "depth": 4 } },
+      { "type": "text", "if": "!hasAlbum", "text": "“{title}”", "typing": true, "font": "Verdana", "size": 38, "color": "#F0F0F0", "x": 28, "y": 117, "w": 940, "shadow": { "depth": 4 } }
+    ] }
+  ],
+
+  "in":  [ { "target": "window", "prop": "scale", "from": 0, "to": 1, "ms": 200 } ],
+  "out": [ { "target": "window", "prop": "scale", "from": 1, "to": 0, "ms": 140 } ]
+}

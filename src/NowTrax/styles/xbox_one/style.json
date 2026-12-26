@@ -1,0 +1,39 @@
+{
+  "header": {
+    "id": "XboxOne", "category": "Consoles", "order": 20, "picture": true,
+    "name": { "it": "Xbox One e Series", "en": "Xbox One and Series", "fr": "Xbox One et Series", "de": "Xbox One und Series", "es": "Xbox One y Series", "pt": "Xbox One e Series" }
+  },
+  "width": 600, "height": 160, "seconds": 8,
+  "position": { "corner": "BottomCenter", "x": 0, "y": 46 },
+
+  // Il cerchio nasce al centro, poi si sposta mentre la targa si apre. Tempi presi dai fotogrammi.
+  "layers": [
+    { "id": "toast", "type": "group", "x": 10, "layers": [
+      { "id": "bar", "type": "group", "clip": [0, 0, 590, 160], "layers": [
+        { "type": "rect", "y": 24, "w": 580, "h": 112, "radius": 56, "fill": "#0B5E0D" },
+        { "type": "text", "text": "{title}", "size": 28, "color": "#FFFFFF", "x": 130, "y": 74, "w": 410 },
+        { "type": "text", "text": "{artist}", "size": 25, "color": "#FFFFFF", "x": 130, "y": 108, "w": 410 }
+      ] },
+      { "id": "knob", "type": "group", "x": 56, "y": 80, "layers": [
+        { "id": "shell", "type": "circle", "r": 56, "fill": "#0B5E0D", "pivot": [56, 56] },
+        { "id": "face", "type": "group", "layers": [
+          { "type": "circle", "r": 55, "fill": "#138A13" },
+          { "type": "circle", "r": 41, "fill": "picture" }
+        ] }
+      ] }
+    ] }
+  ],
+
+  // 234 è la distanza dal posto finale del cerchio a metà targa.
+  "in": [
+    { "target": "knob", "prop": "scale", "frames": [[0, 0], [120, 0.95], [200, 1.05], [300, 1]] },
+    { "target": "toast", "prop": "x", "frames": [[0, 234], [1050, 234], [1150, "234 * 0.82"], [1250, "234 * 0.6"], [1350, "234 * 0.42"], [1500, "234 * 0.2"], [1700, "234 * 0.05"], [1900, 0]] },
+    { "target": "bar", "prop": "reveal", "frames": [[0, 60], [1330, 60], [1430, 140], [1530, 240], [1630, 370], [1730, 490], [1900, 590]] }
+  ],
+  "out": [
+    { "target": "bar", "prop": "reveal", "frames": [[0, 590], [60, 560], [130, 480], [200, 320], [270, 180], [340, 100], [370, 0]] },
+    { "target": "toast", "prop": "x", "frames": [[0, 0], [130, "234 * 0.1"], [270, "234 * 0.38"], [400, "234 * 0.65"], [530, "234 * 0.9"], [700, 234]] },
+    { "target": "shell", "prop": "scale", "frames": [[0, 1], [1080, 1], [1180, 1.35], [1330, 1.35], [1480, 0.6], [1680, 0]] },
+    { "target": "face", "prop": "scale", "frames": [[0, 1], [1080, 1], [1280, 0.75], [1430, 0.2], [1530, 0]] }
+  ]
+}

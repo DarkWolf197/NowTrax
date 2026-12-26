@@ -1,0 +1,78 @@
+{
+  "header": { "id": "Codec", "name": "Metal Gear Solid", "category": "Games", "order": 150, "picture": true },
+  "width": 921, "height": 470, "seconds": 8,
+  "position": { "corner": "TopCenter", "x": 0, "y": 33 },
+  "typing": { "delay": 1900 },
+
+  // La chiamata sul Codec: prima il pannello, poi le barre del segnale che salgono, poi i ritratti che si aprono, infine il testo.
+  "layers": [
+    { "type": "rect", "w": 921, "h": 470, "fill": "#F5000000" },
+    { "type": "group", "x": 12, "y": 10, "layers": [
+      { "type": "group", "each": { "top": [10, 293] }, "y": "top", "layers": [
+        { "type": "rect", "each": { "left": [0, 196, 557, 877], "long": [22, 143, 146, 20] }, "x": "left", "w": "long", "h": 2, "fill": "#152A23" }
+      ] },
+      { "type": "group", "each": { "top": [37, 268] }, "y": "top", "layers": [
+        { "type": "rect", "each": { "left": [220, 557] }, "x": "left", "w": 119, "h": 2, "fill": "#152A23" }
+      ] },
+      { "type": "rect", "each": { "left": [0, 895] }, "x": "left", "y": 10, "w": 2, "h": 285, "fill": "#152A23" },
+      { "type": "rect", "x": 346, "y": 10, "w": 205, "h": 32, "fill": "#152A23" },
+      { "type": "text", "text": "P T T", "font": "PressStart2P-Regular.ttf", "size": 20, "color": "#2E5A4B", "align": "center", "x": 448, "y": 37, "w": 205 },
+      { "type": "rect", "x": 346, "y": 263, "w": 205, "h": 32, "fill": "#152A23" },
+      { "type": "text", "text": "MEMORY", "font": "PressStart2P-Regular.ttf", "size": 24, "color": "#2E5A4B", "align": "center", "x": 448, "y": 291, "w": 205 },
+      { "type": "rect", "each": { "top": [65, 233] }, "x": 303, "y": "top", "w": 290, "h": 6, "fill": "#1E3B31" },
+      { "type": "rect", "x": 316, "y": 75, "w": 264, "h": 154, "fill": "#14261F" },
+      { "type": "rect", "each": { "left": [217, 597] }, "x": "left", "y": 131, "w": 82, "h": 36, "fill": "#152A23" },
+      { "type": "path", "data": "M 241,149 L 273,134 V 164 Z M 655,149 L 623,134 V 164 Z", "fill": "#2E5A4B" },
+      { "type": "path", "data": "M 370,222 C 378,160 400,112 520,96 H 574 V 224 H 370 Z", "fill": "#070D0B" },
+
+      // Il livello del segnale: barre che si allargano verso l'alto, accese le prime sei.
+      { "type": "group", "each": { "long": [31, 34, 38, 43, 49, 57, 70, 104, 176, 252] }, "x": 322, "y": "212 - i * 14.6", "layers": [
+        { "type": "rect", "w": "long", "h": 10.5, "fill": "#2A5144" },
+        { "id": "bar{i}", "type": "rect", "w": "long", "h": 10.5, "fill": "#C6FFEC", "opacity": "i < 6" }
+      ] },
+      { "type": "digits", "text": "888.88", "x": 382, "y": 166, "h": 56, "fill": "#12221C" },
+      { "type": "digits", "text": "140.85", "x": 382, "y": 166, "h": 56, "fill": "#C6FFEC" },
+
+      { "id": "left", "type": "group", "x": 22, "y": 10, "pivot": [0, 143], "layers": [
+        { "type": "rect", "x": -2, "y": -2, "w": 177, "h": 290, "fill": "#3FB98C", "shadow": { "blur": 22, "color": "#2FA878" } },
+        { "type": "rect", "w": 173, "h": 286, "fill": "picture" },
+        { "type": "part", "part": "glass" }
+      ] },
+      { "id": "right", "type": "group", "x": 703, "y": 10, "pivot": [0, 143], "layers": [
+        { "type": "rect", "x": -2, "y": -2, "w": 177, "h": 290, "fill": "#3FB98C", "shadow": { "blur": 22, "color": "#2FA878" } },
+        { "type": "rect", "w": 173, "h": 286, "fill": "#123A30" },
+        { "type": "logo", "x": 29, "y": 86, "w": 115, "fill": "#C6FFEC" },
+        { "type": "part", "part": "glass" }
+      ] },
+
+      // Le righe partono insieme, col blocco al centro.
+      { "set": { "start": "448 - min(840, max(title.length, artist.length) * 21.1) / 2" } },
+      { "type": "text", "text": "{title}", "typing": true, "font": "TPCodec.ttf", "size": 44, "color": "#D6D6D6", "x": "start", "y": 386, "w": 1050, "scale": [0.8, 1], "shadow": { "blur": 1.5, "opacity": 0.9, "color": "#D6D6D6" } },
+      { "type": "text", "text": "{artist}", "typing": true, "font": "TPCodec.ttf", "size": 44, "color": "#D6D6D6", "x": "start", "y": 440, "w": 1050, "scale": [0.8, 1], "shadow": { "blur": 1.5, "opacity": 0.9, "color": "#D6D6D6" } }
+    ] }
+  ],
+
+  "parts": {
+    // Il vetro verde sopra i ritratti, con le righe dello schermo.
+    "glass": [
+      { "type": "rect", "w": 173, "h": 286, "fill": "#8C0B5A46" },
+      { "type": "rect", "w": 173, "h": 286, "fill": [[0, "#5A70FFD0"], [0.5, "#1070FFD0"], [1, "#60001810"]] },
+      { "type": "rect", "repeat": 58, "y": "i * 5", "w": 173, "h": 1.8, "fill": "#50000806" }
+    ]
+  },
+
+  "in": [
+    { "target": "all", "prop": "opacity", "frames": [[0, 0], [120, 1]] },
+    { "target": "right", "prop": "opacity", "frames": [[0, 0], [1050, 0], [1070, 1]] },
+    { "target": "right", "prop": "scaleY", "frames": [[0, 0.05], [1050, 0.05], [1270, 1]] },
+    { "target": "left", "prop": "opacity", "frames": [[0, 0], [1120, 0], [1140, 1]] },
+    { "target": "left", "prop": "scaleY", "frames": [[0, 0.05], [1120, 0.05], [1340, 1]] },
+    { "target": "bar{i}", "repeat": 6, "prop": "opacity", "live": true, "frames": [[0, 0], ["650 + i * 90", 0], ["670 + i * 90", 1]] },
+    { "target": "bar{i + 6}", "repeat": 4, "prop": "opacity", "live": true, "frames": [[0, 0], ["1190 + i * 90", 0], ["1210 + i * 90", 1], ["1690 - i * 60", 1], ["1720 - i * 60", 0]] }
+  ],
+  "out": [
+    { "target": ["left", "right"], "prop": "opacity", "frames": [[0, 1], [220, 1], [230, 0]] },
+    { "target": ["left", "right"], "prop": "scaleY", "frames": [[0, 1], [220, 0.03]] },
+    { "target": "all", "prop": "opacity", "frames": [[0, 1], [230, 1], [380, 0]] }
+  ]
+}

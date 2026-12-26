@@ -1,0 +1,25 @@
+{
+  "header": { "id": "Pixel", "name": "8 bit", "category": "Default", "order": 70, "picture": true },
+  "width": 600, "height": 136, "seconds": 6,
+  "position": { "corner": "TopLeft", "x": 40, "y": 40 },
+  "typing": { "ms": 26 },
+
+  // Finestra di dialogo con la copertina ridotta a pixel. Bordi a gradini di 4: niente curve, come nei giochi di allora.
+  "layers": [
+    { "type": "path", "data": "M 8,0 H 592 V 4 H 596 V 8 H 600 V 128 H 596 V 132 H 592 V 136 H 8 V 132 H 4 V 128 H 0 V 8 H 4 V 4 H 8 Z", "fill": "#0B0B1E" },
+    { "type": "path", "data": "M 12,4 H 588 V 8 H 592 V 12 H 596 V 124 H 592 V 128 H 588 V 132 H 12 V 128 H 8 V 124 H 4 V 12 H 8 V 8 H 12 Z", "fill": "#FFFFFF" },
+    { "type": "path", "data": "M 12,8 H 588 V 12 H 592 V 124 H 588 V 128 H 12 V 124 H 8 V 12 H 12 Z", "fill": [[0, "#2B3BC4"], [1, "#141C6B"]] },
+    { "type": "rect", "x": 20, "y": 16, "w": 104, "h": 104, "fill": "#FFFFFF" },
+    { "type": "pixelPicture", "x": 24, "y": 20, "w": 96, "pixels": 24 },
+    { "type": "text", "text": "{title}", "typing": true, "font": "PressStart2P-Regular.ttf", "size": 20, "color": "#FFFFFF", "x": 144, "y": 52, "w": 430 },
+    { "type": "text", "text": "{artist}", "typing": true, "font": "PressStart2P-Regular.ttf", "size": 14, "color": "#FFD84C", "x": 144, "y": 82, "w": 430 },
+    { "type": "text", "text": "{album}", "typing": true, "font": "PressStart2P-Regular.ttf", "size": 12, "color": "#B9C4FF", "x": 144, "y": 108, "w": 400 },
+    { "id": "arrow", "type": "text", "text": "▼", "size": 14, "color": "#FFFFFF", "x": 560, "y": 118 }
+  ],
+
+  "in": [
+    { "target": "all", "prop": "opacity", "from": 0, "to": 1, "ms": 60 },
+    { "target": "arrow", "prop": "opacity", "steps": true, "loop": true, "frames": [[0, 1], [400, 0], [800, 0]] }
+  ],
+  "out": [ { "target": "all", "prop": "opacity", "from": 1, "to": 0, "ms": 80 } ]
+}

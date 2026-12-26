@@ -1,0 +1,44 @@
+{
+  "header": { "id": "Underground2", "name": "Underground 2", "category": "Games", "order": 30, "picture": true },
+  "width": 800, "height": 176, "seconds": 7.15,
+  "position": { "corner": "BottomLeft", "x": 9, "y": 84 },
+
+  // Dal video del menu su PS2, riportato da 16:9 a 4:3. Il punto 0,0 è il centro del disco.
+  "layers": [
+    { "type": "group", "x": 88, "y": 88, "layers": [
+      { "id": "bar", "type": "group", "clip": [-70, -70, 790, 140], "layers": [
+        { "type": "path", "data": "M 0,-55 H 672 Q 679,-55 679,-48 V -31 L 706,-24 V 22 L 679,29 V 48 Q 679,55 672,55 H 0 A 55,55 0 0 1 0,-55 Z", "fill": "#F2070807", "stroke": "#40C4F07C", "strokeWidth": 6 },
+        { "type": "path", "data": "M 0,-55 H 672 Q 679,-55 679,-48 V -31 L 706,-24 V 22 L 679,29 V 48 Q 679,55 672,55 H 0 A 55,55 0 0 1 0,-55 Z", "stroke": "#A9D56C", "strokeWidth": 2.6 },
+        { "type": "stretchText", "text": "TRAX", "font": "Arial", "x": 692, "y": -1, "w": 44, "h": 14, "rotate": 90, "fill": "#B9BCB4" }
+      ] },
+      { "id": "lines", "type": "group", "layers": [
+        { "type": "text", "text": "{artist}", "font": "TPStreet.ttf", "size": 36, "color": "#CDCECB", "x": 68, "y": -18, "w": 690, "scale": [0.86, 1] },
+        { "type": "text", "text": "\"{title}\"", "font": "TPStreet.ttf", "size": 27, "color": "#CDCECB", "x": 68, "y": 10, "w": 690, "scale": [0.86, 1] },
+        { "type": "text", "text": "{album}", "font": "TPStreet.ttf", "size": 27, "color": "#CDCECB", "x": 68, "y": 38.5, "w": 690, "scale": [0.86, 1] }
+      ] },
+      { "id": "ring", "type": "group", "layers": [
+        { "type": "circle", "r": 51, "stroke": "#70B9E57C", "strokeWidth": 8 },
+        { "type": "circle", "r": 51.5, "stroke": "#C6EC94", "strokeWidth": 3 }
+      ] },
+      { "id": "disc", "type": "group", "layers": [
+        { "type": "circle", "r": 48, "fill": [[0, "#F4F8FA"], [0.5, "#AEBBC4"], [1, "#E6EDF1"]] },
+        { "type": "badge", "r": 44.5, "fill": [[0, "#2A8FD6"], [1, "#0B4F92"]] }
+      ] }
+    ] }
+  ],
+
+  "in": [
+    { "target": "ring", "prop": "opacity", "frames": [[0, 0], [90, 1]] },
+    { "target": "disc", "prop": "opacity", "frames": [[90, 0], [230, 1], [300, 1], [310, 0.7], [400, 1]] },
+    { "target": "disc", "prop": "scale", "frames": [[0, 1], [230, 1], [242, 1.65], [280, 1.65], [295, 1.5], [308, 1]] },
+    { "target": "bar", "prop": "reveal", "frames": [[0, -70], [500, -70], [515, 0], [590, 0], [600, 150], [625, 290], [650, 420], [675, 560], [692, 720]] },
+    { "target": "lines", "prop": "opacity", "frames": [[0, 0], [660, 0], [695, 1]] }
+  ],
+  "out": [
+    { "target": "bar", "prop": "reveal", "frames": [[0, 720], [18, 623], [110, 330], [200, 60], [215, -70]] },
+    { "target": "lines", "prop": "opacity", "frames": [[0, 1], [100, 1], [125, 0]] },
+    { "target": "ring", "prop": "opacity", "frames": [[0, 1], [205, 1], [215, 0]] },
+    { "target": "disc", "prop": "scale", "frames": [[0, 1], [200, 1], [216, 0.7], [233, 0.35], [250, 1], [266, 1.6], [330, 1.68]] },
+    { "target": "disc", "prop": "opacity", "frames": [[0, 1], [275, 1], [330, 0]] }
+  ]
+}

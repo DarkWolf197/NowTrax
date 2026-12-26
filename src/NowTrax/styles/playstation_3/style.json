@@ -1,0 +1,23 @@
+{
+  "header": { "id": "Ps3", "name": "PlayStation 3", "category": "Consoles", "order": 30, "picture": true },
+  "width": 560, "height": 104, "seconds": 5.2,
+  "position": { "corner": "TopRight", "x": 40, "y": 40 },
+
+  // La scheda è larga quanto il testo, quindi si sposta verso il lato scelto. "card" è la sua larghezza.
+  "layers": [
+    { "type": "group", "x": "right ? wide - card : center ? (wide - card) / 2 : 0", "layers": [
+      { "id": "first", "type": "text", "text": "{title}", "font": "TPCross.ttf", "size": 25, "color": "#F2F2F2", "x": 107, "y": 49, "w": 436, "shadow": { "depth": 3, "blur": 3 } },
+      { "type": "cup", "x": 107, "y": 60, "w": 20, "fill": "#D07A3A" },
+      { "id": "second", "type": "text", "text": "{artist}", "font": "TPCross.ttf", "size": 25, "color": "#F2F2F2", "x": 130, "y": 77, "w": 413, "shadow": { "depth": 3, "blur": 3 } },
+      { "set": { "card": "max(418, 107 + first.width + 16, 130 + second.width + 16)" } },
+      { "type": "group", "z": -1, "layers": [
+        { "type": "rect", "w": "card", "h": 104, "radius": 8, "fill": "#D0585A57" },
+        { "type": "rect", "x": 1.5, "y": 1.5, "w": "card - 3", "h": 101, "radius": 7, "fill": [[0, "#F03E403D"], [0.5, "#F0353733"], [1, "#F02C2E2B"]] },
+        { "type": "rect", "x": 13, "y": 13, "w": 78, "h": 78, "radius": 4, "fill": "picture" }
+      ] }
+    ] }
+  ],
+
+  "in":  [ { "target": "all", "prop": "opacity", "from": 0, "to": 1, "ms": 110 } ],
+  "out": [ { "target": "all", "prop": "opacity", "from": 1, "to": 0, "ms": 200 } ]
+}

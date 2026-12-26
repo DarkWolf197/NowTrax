@@ -1,0 +1,20 @@
+{
+  "header": { "id": "Skyrim", "name": "Skyrim", "category": "Games", "order": 210 },
+  "width": 1200, "height": 110, "seconds": 2.05,
+  "position": { "corner": "TopCenter", "x": 0, "y": 140 },
+
+  // Il luogo scoperto. Le lettere compaiono, e poi spariscono, una dopo l'altra da sinistra.
+  "layers": [
+    { "id": "place", "type": "letters", "text": "{title|upper}", "font": "TPNorth.ttf", "size": 41, "color": "#F4F4F2", "x": 600, "y": 50, "w": 1160, "gap": 5.5, "stretch": 0.72 },
+    { "id": "under", "type": "letters", "text": "{artist|upper}", "font": "TPNorth.ttf", "size": 25, "color": "#D2D2CE", "x": 600, "y": 88, "w": 1000, "gap": 3.5, "stretch": 0.72 }
+  ],
+
+  "in": [
+    { "target": "place", "prop": "opacity", "from": 0, "to": 1, "ms": 350, "stagger": 1050 },
+    { "target": "under", "prop": "opacity", "from": 0, "to": 1, "ms": 350, "stagger": 1050 }
+  ],
+  "out": [
+    { "target": "place", "prop": "opacity", "from": 1, "to": 0, "ms": 350, "stagger": 1050 },
+    { "target": "under", "prop": "opacity", "from": 1, "to": 0, "ms": 350, "stagger": 1050 }
+  ]
+}

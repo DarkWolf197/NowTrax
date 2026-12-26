@@ -1,0 +1,4 @@
+<Application x:Class="NowTrax.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" ShutdownMode="OnExplicitShutdown">
+  <Application.Resources><ResourceDictionary Source="Interface/Theme.xaml"/></Application.Resources>
+</Application>

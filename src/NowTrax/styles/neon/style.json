@@ -1,0 +1,31 @@
+{
+  "header": { "id": "Neon", "name": "Neon", "category": "Default", "order": 40, "color": true },
+  "width": 620, "height": 150, "seconds": 6,
+  "position": { "corner": "TopLeft", "x": 24, "y": 24 },
+
+  // Un'insegna che sfarfalla quando si accende. "cache" fa calcolare i bagliori una volta sola.
+  "layers": [
+    { "id": "back", "type": "group", "layers": [
+      { "type": "rect", "x": 20, "y": 20, "w": 580, "h": 110, "radius": 18, "fill": "#E60A0714" }
+    ] },
+    { "id": "second", "type": "group", "cache": 2, "layers": [
+      { "type": "path", "data": "M 52,28 H 574 Q 592,28 592,46 V 104 Q 592,122 574,122 H 300", "round": true, "stroke": "#D3FAFF", "strokeWidth": 3, "shadow": { "blur": 18, "color": "#4CE8FF" } },
+      { "type": "text", "text": "{artist}", "font": "Audiowide-Regular.ttf", "size": 19, "color": "#D3FAFF", "x": 48, "y": 105, "w": 520, "shadow": { "blur": 12, "color": "#4CE8FF" } }
+    ] },
+    { "id": "sign", "type": "group", "cache": 2, "layers": [
+      { "type": "path", "data": "M 270,122 H 46 Q 28,122 28,104 V 46 Q 28,28 46,28", "round": true, "stroke": "accent.pale", "strokeWidth": 3, "shadow": { "blur": 18, "color": "accent.text" } },
+      { "type": "text", "text": "{title}", "font": "Audiowide-Regular.ttf", "size": 31, "color": "accent.pale", "x": 47, "y": 73, "w": 526, "shadow": { "blur": 18, "color": "accent.text" } }
+    ] }
+  ],
+
+  "in": [
+    { "target": "back", "prop": "opacity", "from": 0, "to": 1, "ms": 200 },
+    { "target": "sign", "prop": "opacity", "steps": true, "frames": [[0, 0], [200, 0.7], [255, 0.1], [310, 0.1], [365, 0.9], [420, 0.2], [475, 1], [530, 0.6], [585, 1]] },
+    { "target": "second", "prop": "opacity", "steps": true, "frames": [[0, 0], [420, 0.5], [475, 0], [530, 0.8], [585, 0.1], [640, 0.1], [695, 1], [750, 0.7], [805, 1]] }
+  ],
+  "out": [
+    { "target": "second", "prop": "opacity", "steps": true, "frames": [[0, 1], [55, 0.2], [110, 0.7], [165, 0]] },
+    { "target": "sign", "prop": "opacity", "steps": true, "frames": [[0, 1], [135, 0.3], [190, 0.9], [245, 0.1], [300, 0]] },
+    { "target": "back", "prop": "opacity", "from": 1, "to": 0, "delay": 300, "ms": 180 }
+  ]
+}

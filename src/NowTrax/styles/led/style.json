@@ -1,0 +1,24 @@
+{
+  "header": { "id": "Led", "name": "LED", "category": "Default", "order": 50 },
+  "width": 640, "height": 84, "seconds": 6,
+  "position": { "corner": "TopLeft", "x": 40, "y": 40 },
+
+  // Un tabellone: il testo scorre su punti luminosi. Il carattere ha una griglia di 8 punti: a 40 di altezza ogni suo punto coincide con un LED.
+  "layers": [
+    { "id": "panel", "type": "group", "layers": [
+      { "type": "rect", "w": 640, "h": 84, "radius": 5, "fill": "#2A2B2E" },
+      { "type": "rect", "x": 4, "y": 4, "w": 632, "h": 76, "radius": 3, "fill": "#090909" },
+      { "type": "rect", "x": 10, "y": 12, "w": 620, "h": 60, "fill": { "dots": "#1C1710", "size": 5 } },
+      { "id": "screen", "type": "group", "layers": [
+        { "type": "led", "if": "hasArtist", "text": "{artist|upper} - {title|upper}  ", "font": "PressStart2P-Regular.ttf", "size": 40, "color": "#FFB020", "x": 10, "y": 12, "w": 620, "h": 60, "dot": 5, "baseline": 50 },
+        { "type": "led", "if": "!hasArtist", "text": "{title|upper}  ", "font": "PressStart2P-Regular.ttf", "size": 40, "color": "#FFB020", "x": 10, "y": 12, "w": 620, "h": 60, "dot": 5, "baseline": 50 }
+      ] }
+    ] }
+  ],
+
+  "in":  [ { "target": "panel", "prop": "opacity", "from": 0, "to": 1, "ms": 180 } ],
+  "out": [
+    { "target": "screen", "prop": "opacity", "from": 1, "to": 0, "ms": 80 },
+    { "target": "panel", "prop": "opacity", "from": 1, "to": 0, "delay": 120, "ms": 180 }
+  ]
+}

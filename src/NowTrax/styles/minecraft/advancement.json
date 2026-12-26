@@ -1,0 +1,27 @@
+{
+  "header": {
+    "id": "Minecraft", "name": "Minecraft", "category": "Games", "order": 110, "picture": true,
+    "type": { "it": "Progresso", "en": "Advancement", "fr": "Progrès", "de": "Fortschritt", "es": "Progreso", "pt": "Conquista" }
+  },
+  // Come nel video a 1440 righe, dove un pixel del gioco ne vale 4: qui 2,5, che torna un numero intero a 1080, 1440 e 2160.
+  "width": 400, "height": 80, "seconds": 5.6,
+  "position": { "corner": "TopRight", "x": 0, "y": 0 },
+
+  // La sfida completata: al posto della scritta fissa ci sono titolo e artista.
+  "layers": [
+    { "type": "group", "scale": 2.5, "layers": [
+      { "type": "path", "data": "M 2,0 H 157 V 1 H 158 V 2 H 159 V 3 H 160 V 29 H 160 V 30 H 159 V 31 H 157 V 32 H 3 V 31 H 2 V 30 H 1 V 29 H 0 V 3 H 0 V 2 H 1 V 1 H 2 Z", "fill": "#000000" },
+      { "type": "path", "data": "M 2,1 H 157 V 2 H 158 V 3 H 159 V 29 H 159 V 30 H 158 V 31 H 3 V 30 H 2 V 29 H 1 V 3 H 1 V 2 H 2 Z", "fill": "#555555" },
+      { "type": "path", "data": "M 4,3 H 156 V 4 H 157 V 28 H 156 V 29 H 4 V 28 H 3 V 4 H 4 Z", "fill": "#212121" },
+      { "type": "pixelPicture", "x": 8, "y": 8, "w": 16, "pixels": 16 },
+      { "type": "text", "text": "{title}", "font": "TPMine.ttf", "size": 9, "color": "#FF88FF", "x": 30, "y": 14, "w": 124 },
+      { "type": "text", "text": "{artist}", "font": "TPMine.ttf", "size": 9, "color": "#FFFFFF", "x": 30, "y": 25, "w": 124 }
+    ] }
+  ],
+
+  // Entra e esce accelerando, come nel gioco.
+  "in":  [
+    { "target": "all", "prop": "x", "from": "right ? wide : -wide", "to": 0, "ms": 600, "ease": "softIn" }
+  ],
+  "out": [ { "target": "all", "prop": "x", "from": 0, "to": "right ? wide : -wide", "ms": 600, "ease": "softIn" } ]
+}
